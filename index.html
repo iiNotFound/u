@@ -75,14 +75,14 @@ button{font-family:inherit;color:#fff}
 #topRight button:active{background:rgba(0,229,255,.35)}
 
 /* ---------- 3. Minimapa y panel de arma (VISIBLES también en móvil) ---------- */
-#minimapWrap{position:fixed;right:calc(10px + var(--sar));top:calc(66px + var(--sat));z-index:5;display:none}
+#minimapWrap{position:fixed;right:calc(10px + var(--sar));top:calc(66px + var(--sat));z-index:5;display:none;pointer-events:none}
 #minimapWrap.on{display:block}
 #minimap{width:132px;height:132px;border-radius:50%;border:2px solid rgba(0,229,255,.6);
   background:rgba(8,14,28,.65);display:block;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 #minimapTag{text-align:center;font-size:11px;opacity:.75;margin-top:3px;text-shadow:0 1px 3px #000}
 #weaponPanel{position:fixed;left:calc(12px + var(--sal));top:calc(252px + var(--sat));z-index:5;
   background:rgba(8,14,28,.78);border:1px solid rgba(0,229,255,.45);border-left:3px solid var(--cyan);border-radius:12px;
-  padding:8px 11px;display:none;max-width:250px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  padding:8px 11px;display:none;max-width:250px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);pointer-events:none}
 #weaponPanel.on{display:block}
 #weaponName{font-weight:800;font-size:14px}
 #weaponMeta{font-size:12px;opacity:.8}
@@ -92,7 +92,7 @@ button{font-family:inherit;color:#fff}
   #minimap{width:104px;height:104px}
   #minimapWrap{top:calc(64px + var(--sat))}
   .bar{width:150px}
-  #weaponPanel{top:calc(240px + var(--sat));max-width:190px}
+  #weaponPanel{left:auto;right:calc(10px + var(--sar));top:calc(316px + var(--sat));max-width:190px}
   #hud{min-width:180px}
 }
 /* Móvil estrecho (<=480px): en 360px los botones de coche/cámara (right:204px)
@@ -109,6 +109,7 @@ button{font-family:inherit;color:#fff}
   #btnCar{right:calc(20px + var(--sar));bottom:calc(288px + var(--sab))}
   #btnView{right:calc(112px + var(--sar));bottom:calc(288px + var(--sab))}
   #hud{min-width:0;width:158px;padding:8px 10px}
+  #fps,#saveInfoHud,#kitLine{display:none}
   #heroName{font-size:13px}
   .bar{width:132px}
   #topRight{gap:6px;right:calc(8px + var(--sar))}
@@ -126,10 +127,11 @@ button{font-family:inherit;color:#fff}
    la columna derecha no se salga por arriba ni tape el minimapa. */
 @media (max-height:500px) and (orientation:landscape){
   #hud{transform:scale(.85);transform-origin:top left}
+  #fps,#saveInfoHud,#kitLine{display:none}
   #minimap{width:84px;height:84px}
   #minimapWrap{top:calc(64px + var(--sat))}
   #minimapTag{display:none}
-  #weaponPanel{top:calc(204px + var(--sat));max-width:170px;padding:6px 8px}
+  #weaponPanel{top:calc(190px + var(--sat));max-width:170px;padding:6px 8px}
   #ammo{font-size:18px}
   #stick{width:100px;height:100px;left:calc(14px + var(--sal));bottom:calc(14px + var(--sab))}
   #stickKnob{width:46px;height:46px}
@@ -147,15 +149,16 @@ button{font-family:inherit;color:#fff}
   #secRow .tbtn{width:44px;height:44px;font-size:18px}
   #btnInteract{height:48px;bottom:calc(10px + var(--sab))}
   #btnAdminInGame{bottom:auto;top:calc(150px + var(--sat));left:auto;right:calc(170px + var(--sar))}
-  #dialogBox{bottom:calc(190px + var(--sab))}
-  #chat{bottom:calc(190px + var(--sab))}
-  #chatIn{bottom:calc(164px + var(--sab))}
+  #dialogBox{bottom:calc(96px + var(--sab));max-width:min(420px,60vw)}
+  #missionBox{top:calc(64px + var(--sat));max-width:min(420px,52vw)}
+  #chat{left:calc(240px + var(--sal));bottom:calc(180px + var(--sab));width:min(260px,40vw)}
+  #chatIn{left:calc(240px + var(--sal));bottom:calc(120px + var(--sab));width:min(220px,40vw)}
 }
 
 /* ---------- 4. Mensajes, misión, diálogo y chat ---------- */
 #missionBox{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + var(--sat));z-index:5;
   background:rgba(8,14,28,.78);border:1px solid rgba(0,229,255,.45);border-radius:12px;padding:8px 12px;
-  display:none;max-width:min(560px,58vw);text-align:center}
+  display:none;max-width:min(560px,58vw);text-align:center;pointer-events:none}
 #missionBox.on{display:block}
 #missionTitle{font-weight:900;font-size:13px;color:var(--yellow);letter-spacing:.5px}
 #missionDesc{font-size:13px}
@@ -166,15 +169,15 @@ button{font-family:inherit;color:#fff}
   border-radius:10px;padding:9px 13px;font-size:14px;font-weight:600;text-align:center}
 .toastMsg.loot{border-left-color:var(--yellow)}
 .toastMsg.bad{border-left-color:var(--red)}
-#dialogBox{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(620px + var(--sab));z-index:5;
+#dialogBox{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(360px + var(--sab));z-index:5;
   background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;
-  display:none;max-width:min(520px,88vw)}
+  display:none;max-width:min(520px,88vw);pointer-events:none}
 #dialogBox.on{display:block}
 #dialogWho{font-weight:800;color:var(--yellow);font-size:13px}
 #dialogTxt{font-size:14px}
 #interactPrompt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(196px + var(--sab));z-index:5;
   background:rgba(8,8,20,.75);border:1px solid var(--line);border-radius:20px;padding:7px 14px;
-  font-size:14px;display:none}
+  font-size:14px;display:none;pointer-events:none}
 #interactPrompt.on{display:block}
 #chat{position:fixed;left:calc(14px + var(--sal));bottom:calc(440px + var(--sab));z-index:5;
   width:min(300px,58vw);font-size:13px;font-weight:600;text-shadow:0 1px 3px #000;
@@ -281,6 +284,16 @@ button{font-family:inherit;color:#fff}
   background:rgba(10,8,32,.9);color:#fff;font-size:16px;margin:6px 0}
 #saveSummary{font-size:13px;background:rgba(0,229,255,.1);border:1px solid var(--cyan);
   border-radius:10px;padding:10px;margin:10px 0;display:none}
+/* ---------- NUBE (Firebase, opcional) ---------- */
+#cloudPanel{font-size:13px;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.4);
+  border-radius:10px;padding:10px;margin:10px 0}
+#cloudPanel h2{margin:0 0 6px;font-size:14px}
+#cloudStatus{font-size:13px;line-height:1.5;margin:6px 0;word-break:break-word}
+#cloudPanel input[type=email],#cloudPanel input[type=password]{width:100%;padding:11px;border-radius:10px;
+  border:2px solid rgba(0,229,255,.7);background:rgba(8,12,28,.92);color:#fff;font-size:16px;margin:6px 0;box-sizing:border-box}
+#cloudPanel input[type=email]:focus,#cloudPanel input[type=password]:focus{outline:none;border-color:#fcee0a}
+#cloudEmailBox{margin-top:6px}
+#btnCloudLogout{display:none}
 #bk{position:fixed;inset:0;z-index:45;background:rgba(5,5,20,.94);color:#fff;display:none;
   flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:17px;text-align:center}
 #bk.on{display:flex}
@@ -619,6 +632,31 @@ html,body{background:#05030f}
     no hay multijugador real (haría falta un servidor).</p>
     <p style="font-size:13px;opacity:.85">🎨 <b>Grafiti:</b> acércate a una pared y pulsa 🎨 PINTAR (o tecla G): +50 NeoCoins por grafiti, se guarda y sigue ahí al volver. · 🌙 <b>Modo terror ECHO:</b> se puede apagar en ⚙️ &gt; Controles. · ✨ <b>Render:</b> sombras suaves, reflejos falsos en suelo mojado y neón emissive — sin trazado de rayos real, que en web/móvil no va a velocidad jugable.</p>
     <div id="saveSummary"></div>
+    <!-- NUBE (opcional): guardar la partida en la cuenta para jugar en otro movil.
+         Sin cuenta el juego funciona igual, solo en local. Sin claves de Firebase
+         configuradas abajo (CN_CLOUD_CONFIG) la nube queda desactivada. -->
+    <div id="cloudPanel">
+      <h2>☁️ NUBE · GUARDADO EN LA CUENTA</h2>
+      <p style="font-size:13px;margin:4px 0">Opcional: entra con tu cuenta para guardar la partida en la nube y seguir en otro móvil. Sin cuenta, juegas en local y tu progreso se guarda en este móvil.</p>
+      <div id="cloudStatus" role="status">☁️ Nube no configurada: juega en local, tu progreso se guarda en este móvil</div>
+      <div class="row">
+        <button class="btn ghost" id="btnCloudGoogle" type="button">☁️ Entrar con Google</button>
+        <button class="btn ghost" id="btnCloudApple" type="button">🍎 Entrar con Apple</button>
+        <button class="btn ghost" id="btnCloudEmail" type="button">✉️ Entrar con email</button>
+        <button class="btn ghost" id="btnCloudLogout" type="button">🚪 Cerrar sesión</button>
+      </div>
+      <div id="cloudEmailBox" style="display:none">
+        <label for="cloudEmail">Email</label>
+        <input type="email" id="cloudEmail" placeholder="tu@email.com" autocomplete="email" />
+        <label for="cloudPassword">Contraseña (6 caracteres o más)</label>
+        <input type="password" id="cloudPassword" placeholder="Contraseña" autocomplete="current-password" />
+        <div class="row">
+          <button class="btn" id="btnCloudEmailSignIn" type="button">✉️ Entrar</button>
+          <button class="btn ghost" id="btnCloudEmailSignUp" type="button">📝 Crear cuenta</button>
+        </div>
+      </div>
+      <p style="font-size:12px;opacity:.8;margin:6px 0 0">Apple: entrar con Apple necesita una cuenta de desarrollador de pago (99 USD/año) y un Services ID en Firebase. Si no está configurado, Apple dará error y podrás usar Google o email.</p>
+    </div>
     <div id="saveWarn" style="display:none;font-size:13px;background:rgba(255,68,102,.15);border:1px solid #ff4466;border-radius:8px;padding:8px;margin:8px 0">⚠️ <b>Este navegador no deja guardar el progreso</b> (p. ej. archivo abierto directamente). Para que se guarde, sube el juego a GitHub Pages y ábrelo por HTTPS. Mientras tanto, exporta tu progreso en ⚙️ &gt; Progreso.</div>
     <label for="playerName">Tu nombre</label>
     <input type="text" id="playerName" value="Román" maxlength="16" />
@@ -2678,6 +2716,9 @@ function saveGame(quiet){
   if (info) info.textContent = txt;
   var hud = el("saveInfoHud");
   if (hud) hud.textContent = txt;
+  /* NUBE: despues del guardado local, subir a la nube si hay cuenta.
+     Nunca bloquea el juego: si falla, el paquete queda en la cola local. */
+  try { if (typeof cloudUpload === "function") cloudUpload(); } catch (e){}
   if (!quiet && storageOK) toast("💾 Progreso guardado");
 }
 /* Lee la partida guardada sin aplicarla (para la pantalla inicial). */
@@ -4655,7 +4696,7 @@ document.addEventListener("mouseup", function(e){
 });
 document.addEventListener("contextmenu", function(e){ if (started) e.preventDefault(); });
 /* iOS Safari: el pellizco y el doble toque pueden hacer zoom aunque el viewport lo prohíba. */
-document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
+document.addEventListener("gesturestart", function(e){ e.preventDefault(); }, { passive: false });
 document.addEventListener("dblclick", function(e){ if (started) e.preventDefault(); });
 document.addEventListener("pointerlockchange", function(){
   pointerLocked = document.pointerLockElement === (renderer && renderer.domElement);
@@ -4672,11 +4713,21 @@ document.addEventListener("visibilitychange", function(){
 
 /* ---------- Táctil: joystick, cámara y botones ---------- */
 function bindTouch(){
+  /* Si JUGAR se pulsa dos veces, no duplicar los controles: sin esto,
+     Apuntar se encendía y apagaba a la vez y las habilidades se lanzaban dos veces. */
+  if (window.__touchBound) return; window.__touchBound = true;
   var stick = el("stick"), knob = el("stickKnob");
   var stickId = null, camId = null, camLast = null;
   function setKnob(dx, dy){
     knob.style.transform = "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px))";
   }
+  /* Reset de toque al girar el móvil: suelta joystick, cámara, disparo y
+     deslizamiento para que nada se quede enganchado tras la rotación. */
+  window.__resetTouch = function(){
+    stickId = null; camId = null; camLast = null;
+    stickVec.x = 0; stickVec.y = 0; setKnob(0, 0);
+    firing = false; slideBtnHeld = false;
+  };
   stick.addEventListener("touchstart", function(e){
     e.preventDefault();
     stickId = e.changedTouches[0].identifier;
@@ -4685,7 +4736,7 @@ function bindTouch(){
     if (!started || gamePaused) return;
     for (var i = 0; i < e.changedTouches.length; i++){
       var t = e.changedTouches[i];
-      if (t.target === renderer.domElement && t.clientX > innerWidth * 0.4){
+      if ((t.target === renderer.domElement || (t.target && t.target.id === "game")) && t.clientX > innerWidth * 0.4){
         camId = t.identifier; camLast = { x: t.clientX, y: t.clientY };
       }
     }
@@ -4714,7 +4765,9 @@ function bindTouch(){
       if (t.identifier === stickId){ stickId = null; stickVec.x = 0; stickVec.y = 0; setKnob(0, 0); }
       if (t.identifier === camId){ camId = null; camLast = null; }
     }
-    if (stickId === null && camId === null){ firing = false; slideBtnHeld = false; }
+    /* No se apaga el disparo ni el deslizamiento aquí: cada botón tiene su
+       propio touchend. Antes, soltar el joystick o la cámara cortaba el disparo
+       aunque el dedo siguiera en DISPARO. */
   }
   document.addEventListener("touchend", endTouch);
   document.addEventListener("touchcancel", endTouch);
@@ -4751,6 +4804,25 @@ function bindTouch(){
     }
     row.appendChild(b);
   });
+  /* Sincronización con el móvil: al girar o cambiar el tamaño, recolocar
+     la cámara y el render, marcar vertical/horizontal y soltar cualquier
+     toque enganchado. El juego NO recarga al girar. */
+  function syncLayout(){
+    var land = innerWidth > innerHeight;
+    document.body.classList.toggle("is-landscape", land);
+    document.body.classList.toggle("is-portrait", !land);
+    try {
+      if (typeof camera !== "undefined" && camera){ camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+      if (typeof renderer !== "undefined" && renderer) renderer.setSize(innerWidth, innerHeight);
+    } catch (e){}
+  }
+  window.addEventListener("resize", syncLayout);
+  window.addEventListener("orientationchange", function(){
+    if (window.__resetTouch) window.__resetTouch();
+    setTimeout(syncLayout, 60); setTimeout(syncLayout, 300);
+  });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", syncLayout);
+  syncLayout();
   /* Chat táctil: Enter envía, Esc cierra. */
   el("chatIn").addEventListener("keydown", function(e){
     if (e.code === "Enter"){ sendChat(); e.stopPropagation(); }
@@ -6121,6 +6193,515 @@ openPanel = function(type){
 
 </script>
 
+
+<script>
+/* ================================================================
+   NUBE FIREBASE — CONFIGURACIÓN
+   Guardado en la nube OPCIONAL para Ciudad Neón Reconstruido.
+   - Sin cuenta y sin claves el juego funciona igual, solo en local.
+   - JUGAR no se bloquea nunca por la nube.
+   - El SDK de Firebase NO se carga al arrancar: solo se carga cuando
+     el usuario pulsa un botón de login (o al arrancar si ya había una
+     sesión guardada y hay claves configuradas, para restaurarla).
+   - Pega aquí las claves de tu proyecto Firebase, no las compartas.
+   - Para conseguirlas: Firebase Console > tu proyecto > Ajustes del
+     proyecto > "Tus apps" > app web > copia apiKey, authDomain,
+     projectId y appId. Sin estas claves, enabled queda en false.
+   ================================================================ */
+var CN_CLOUD_CONFIG = {
+  firebase: { apiKey: "AIzaSyBMEovpt8UdhR7-EN5nR0KdlDaZ7UY6SGE", authDomain: "ciudad-neon-5c724.firebaseapp.com", projectId: "ciudad-neon-5c724", storageBucket: "ciudad-neon-5c724.firebasestorage.app", messagingSenderId: "657511694539", appId: "1:657511694539:web:fef94e9253041196a29b4e" },
+  enabled: false
+};
+function cloudConfigEnabled(){
+  var f = CN_CLOUD_CONFIG && CN_CLOUD_CONFIG.firebase;
+  return !!(f && f.apiKey && f.authDomain && f.projectId && f.appId);
+}
+CN_CLOUD_CONFIG.enabled = cloudConfigEnabled();
+
+var CLOUD_SESSION_KEY = "cn_reconstruido_cloud_session";
+var CLOUD_QUEUE_KEY = "cn_reconstruido_nube_queue";
+var CLOUD_SDK_VERSION = "10.12.2";
+var cloudUser = null;
+var cloudLoadPromise = null;
+var cloudAuthListenerOn = false;
+var cloudFlushing = false;
+
+function cloudEl(id){ return document.getElementById(id); }
+function cloudTime(when){
+  try { return new Date(when).toLocaleTimeString("es-ES"); }
+  catch (e){ return ""; }
+}
+/* textContent siempre: nunca innerHTML con datos del usuario. */
+function cloudSetStatus(txt){
+  var s = cloudEl("cloudStatus");
+  if (s) s.textContent = txt;
+}
+function cloudSetSync(txt){
+  cloudSetStatus(txt);
+  var hud = cloudEl("saveInfoHud");
+  if (hud) hud.textContent = txt;
+}
+function cloudUpdateButtons(){
+  var out = cloudEl("btnCloudLogout");
+  if (out) out.style.display = cloudUser ? "block" : "none";
+  if (!cloudUser){
+    var box = cloudEl("cloudEmailBox");
+    if (box) box.style.display = "none";
+  }
+}
+
+/* ---------- Validación en el cliente (el servidor también valida) ---------- */
+function cloudValidateSave(d){
+  if (!d || !d.P) return { ok: false, reason: "la partida está vacía" };
+  var p = d.P;
+  if (typeof p.coins !== "number" || p.coins < 0 || p.coins > 999999)
+    return { ok: false, reason: "las monedas están fuera de rango (0-999.999)" };
+  if (typeof p.level !== "number" || p.level < 1 || p.level > 50)
+    return { ok: false, reason: "el nivel está fuera de rango (1-50)" };
+  if (typeof p.xp !== "number" || p.xp < 0)
+    return { ok: false, reason: "la XP no puede ser negativa" };
+  var maxHpVal = 1000;
+  try {
+    if (typeof HEROES !== "undefined"){
+      for (var i = 0; i < HEROES.length; i++){
+        if (HEROES[i].id === p.heroId){ maxHpVal = HEROES[i].hp + (p.level - 1) * 8; break; }
+      }
+    }
+  } catch (e){}
+  if (typeof p.hp !== "number" || p.hp < 0 || p.hp > maxHpVal)
+    return { ok: false, reason: "la vida está fuera de rango" };
+  if (typeof HEROES !== "undefined" && HEROES.length){
+    var found = false;
+    for (var j = 0; j < HEROES.length; j++){ if (HEROES[j].id === p.heroId) found = true; }
+    if (!found) return { ok: false, reason: "el héroe no es válido" };
+  }
+  try {
+    if (JSON.stringify(d).length > 100 * 1024)
+      return { ok: false, reason: "la partida pesa más de 100 KB" };
+  } catch (e){ return { ok: false, reason: "la partida no se puede leer" }; }
+  return { ok: true };
+}
+
+/* ---------- Cola sin conexión (localStorage) ---------- */
+function cloudQueueLoad(){
+  try {
+    var raw = localStorage.getItem(CLOUD_QUEUE_KEY);
+    if (!raw) return [];
+    var arr = JSON.parse(raw);
+    return (arr && arr.length !== undefined) ? arr : [];
+  } catch (e){ return []; }
+}
+function cloudQueueSave(arr){
+  try { localStorage.setItem(CLOUD_QUEUE_KEY, JSON.stringify(arr)); } catch (e){}
+}
+function cloudQueueLength(){ return cloudQueueLoad().length; }
+function cloudQueueAdd(pkg){
+  var q = cloudQueueLoad();
+  var out = [];
+  for (var i = 0; i < q.length; i++){ if (q[i].savedAt !== pkg.savedAt) out.push(q[i]); }
+  out.push(pkg);
+  while (out.length > 10) out.shift(); /* como mucho 10 pendientes: los más nuevos */
+  cloudQueueSave(out);
+  return out.length;
+}
+function cloudQueueRemove(savedAt){
+  var q = cloudQueueLoad();
+  var out = [];
+  for (var i = 0; i < q.length; i++){ if (q[i].savedAt !== savedAt) out.push(q[i]); }
+  cloudQueueSave(out);
+}
+
+/* ---------- Carga del SDK solo bajo demanda ---------- */
+function cloudLoadScript(src){
+  return new Promise(function(resolve, reject){
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function(){ resolve(); };
+    s.onerror = function(){ reject(new Error("No se pudo cargar " + src)); };
+    document.head.appendChild(s);
+  });
+}
+function cloudFirebaseReady(){
+  return !!(window.firebase && window.firebase.apps && window.firebase.apps.length &&
+    window.firebase.auth && window.firebase.firestore);
+}
+function cloudEnsureFirebase(){
+  if (cloudFirebaseReady()) return Promise.resolve(window.firebase);
+  if (cloudLoadPromise) return cloudLoadPromise;
+  if (!cloudConfigEnabled()){
+    cloudSetStatus("☁️ Nube no configurada: juega en local, tu progreso se guarda en este móvil");
+    return Promise.reject(new Error("Nube no configurada"));
+  }
+  var base = "https://www.gstatic.com/firebasejs/" + CLOUD_SDK_VERSION + "/";
+  cloudLoadPromise = cloudLoadScript(base + "firebase-app-compat.js")
+    .then(function(){ return cloudLoadScript(base + "firebase-auth-compat.js"); })
+    .then(function(){ return cloudLoadScript(base + "firebase-firestore-compat.js"); })
+    .then(function(){
+      if (!window.firebase.apps.length){
+        window.firebase.initializeApp(CN_CLOUD_CONFIG.firebase);
+      }
+      return window.firebase;
+    })
+    .catch(function(err){
+      cloudLoadPromise = null;
+      cloudSetStatus("☁️ Nube no configurada: juega en local, tu progreso se guarda en este móvil");
+      throw err;
+    });
+  return cloudLoadPromise;
+}
+
+/* ---------- Sesión: solo uid y email en sessionStorage ---------- */
+function cloudSaveLocalSession(user){
+  try {
+    sessionStorage.setItem(CLOUD_SESSION_KEY, JSON.stringify({
+      uid: user.uid, email: user.email || ""
+    }));
+  } catch (e){}
+}
+function cloudReadLocalSession(){
+  try {
+    var raw = sessionStorage.getItem(CLOUD_SESSION_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e){ return null; }
+}
+function cloudClearLocalSession(){
+  try { sessionStorage.removeItem(CLOUD_SESSION_KEY); } catch (e){}
+  cloudUser = null;
+  cloudUpdateButtons();
+}
+
+/* ---------- Subida / descarga con Firestore ---------- */
+function cloudBuildPackage(){
+  var now = Date.now();
+  var base = null;
+  try { if (typeof lastSaveJSON !== "undefined" && lastSaveJSON) base = JSON.parse(lastSaveJSON); } catch (e){}
+  var doc;
+  if (base && base.P){
+    doc = { version: SAVE_VERSION, savedAt: base.savedAt || now, P: base.P,
+      session: base.session || null, updatedAt: now };
+  } else {
+    var sess = null;
+    try { sess = collectSession(); } catch (e){}
+    var copyP = null;
+    try { copyP = JSON.parse(JSON.stringify(P)); } catch (e){ copyP = P; }
+    doc = { version: SAVE_VERSION, savedAt: now, P: copyP, session: sess, updatedAt: now };
+  }
+  return { savedAt: doc.savedAt, data: doc };
+}
+function cloudUploadDoc(doc){
+  return window.firebase.firestore().collection("saves")
+    .doc(cloudUser.uid).set(doc, { merge: true });
+}
+function cloudFlushQueue(){
+  if (cloudFlushing) return Promise.resolve(false);
+  var q = cloudQueueLoad();
+  if (!q.length) return Promise.resolve(true);
+  if (!cloudUser || !cloudFirebaseReady()){
+    cloudSetSync("⏳ Sin conexión — pendiente (" + q.length + ")");
+    return Promise.resolve(false);
+  }
+  cloudFlushing = true;
+  var chain = Promise.resolve(true);
+  q.forEach(function(pkg){
+    chain = chain.then(function(okSoFar){
+      if (!okSoFar) return false;
+      return cloudUploadDoc(pkg.data).then(function(){
+        cloudQueueRemove(pkg.savedAt);
+        return true;
+      }).catch(function(){
+        cloudSetStatus("⚠️ No se pudo subir — se reintentará");
+        return false;
+      });
+    });
+  });
+  return chain.then(function(allOk){
+    cloudFlushing = false;
+    if (allOk && !cloudQueueLoad().length){
+      cloudSetSync("☁️ Sincronizado " + cloudTime(Date.now()));
+    } else if (!allOk){
+      cloudSetStatus("⚠️ No se pudo subir — se reintentará");
+    }
+    return allOk;
+  }).catch(function(){
+    cloudFlushing = false;
+    cloudSetStatus("⚠️ No se pudo subir — se reintentará");
+    return false;
+  });
+}
+/* La llama saveGame() después de cada guardado local. Nunca bloquea:
+   si no hay cuenta no hace nada; si falla, el paquete queda en cola. */
+function cloudUpload(){
+  if (!cloudUser || !cloudConfigEnabled()) return false;
+  var pkg;
+  try { pkg = cloudBuildPackage(); } catch (e){ return false; }
+  var v = cloudValidateSave(pkg.data);
+  if (!v.ok){
+    cloudSetStatus("⚠️ No se subió a la nube: " + v.reason);
+    return false;
+  }
+  cloudQueueAdd(pkg);
+  if (!navigator.onLine){
+    cloudSetSync("⏳ Sin conexión — pendiente (" + cloudQueueLength() + ")");
+    return false;
+  }
+  if (!cloudFirebaseReady()){
+    /* El SDK aún no está listo (p. ej. restaurando sesión): queda en cola
+       y se sube cuando la sesión se restaure. */
+    cloudSetSync("⏳ Sin conexión — pendiente (" + cloudQueueLength() + ")");
+    return false;
+  }
+  cloudFlushQueue();
+  return true;
+}
+function cloudDownload(){
+  if (!cloudUser || !cloudFirebaseReady()) return Promise.resolve(false);
+  return window.firebase.firestore().collection("saves").doc(cloudUser.uid).get()
+    .then(function(doc){
+      if (!doc.exists){
+        cloudSetStatus("☁️ Nube vacía: se subirá tu partida local cuando guardes.");
+        if (typeof savedData !== "undefined" && savedData) cloudUpload();
+        return false;
+      }
+      var d = doc.data();
+      var v = cloudValidateSave(d);
+      if (!v.ok){
+        cloudSetStatus("⚠️ La partida de la nube no es válida (" + v.reason + "): se sigue en local.");
+        return false;
+      }
+      var cloudAt = d.savedAt || 0;
+      var localAt = 0;
+      try {
+        if (typeof savedData !== "undefined" && savedData && savedData.savedAt) localAt = savedData.savedAt;
+        else {
+          var raw = localStorage.getItem(SAVE_KEY);
+          if (raw){ var ld = JSON.parse(raw); localAt = ld.savedAt || 0; }
+        }
+      } catch (e){}
+      if (cloudAt > localAt){
+        var sess = null;
+        try { sess = applySave(d); } catch (e){
+          cloudSetStatus("⚠️ No se pudo cargar la partida de la nube: se sigue en local.");
+          return false;
+        }
+        savedData = { version: SAVE_VERSION, savedAt: cloudAt, P: P, session: d.session || null };
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(savedData)); } catch (e){}
+        if (!started && typeof grafs !== "undefined" && d.session && d.session.grafs){
+          try {
+            grafs.length = 0;
+            d.session.grafs.forEach(function(o){ grafs.push(o); });
+          } catch (e){}
+        }
+        try { if (typeof showSaveSummary === "function") showSaveSummary(); } catch (e){}
+        if (started && sess && typeof restoreSession === "function"){
+          try { restoreSession(sess); } catch (e){}
+        }
+        cloudSetSync("☁️ Partida de la nube cargada · Sincronizado " + cloudTime(Date.now()));
+        return true;
+      } else if (localAt > cloudAt){
+        cloudSetStatus("☁️ Tu partida local es más nueva: subiéndola a la nube…");
+        cloudUpload();
+        return false;
+      }
+      cloudSetSync("☁️ Sincronizado " + cloudTime(Date.now()));
+      return true;
+    })
+    .catch(function(){
+      cloudSetStatus("⚠️ No se pudo descargar la nube: se sigue en local.");
+      return false;
+    });
+}
+
+/* ---------- Entrada: Google, Apple, email ---------- */
+function cloudHandleAuth(user){
+  if (!user) return;
+  cloudUser = user;
+  cloudSaveLocalSession(user);
+  cloudUpdateButtons();
+  var box = cloudEl("cloudEmailBox");
+  if (box) box.style.display = "none";
+  var mail = user.email || "";
+  cloudSetStatus(mail ? ("☁️ Conectado como " + mail) : "☁️ Conectado a la nube");
+  cloudDownload();
+}
+function cloudStartAuthListener(){
+  if (cloudAuthListenerOn || !window.firebase || !window.firebase.auth) return;
+  cloudAuthListenerOn = true;
+  window.firebase.auth().onAuthStateChanged(function(user){
+    if (user){ cloudHandleAuth(user); }
+    else {
+      /* Sin sesión (caducó o se cerró): se juega en local. */
+      var had = !!cloudUser;
+      cloudClearLocalSession();
+      if (cloudConfigEnabled()){
+        cloudSetStatus(had ? "☁️ Sesión cerrada: juega en local, tu progreso se guarda en este móvil"
+          : "☁️ Nube lista: entra con tu cuenta para guardar en la nube. Sin cuenta, juegas en local.");
+      }
+    }
+  });
+}
+function cloudLoginGoogle(){
+  if (!cloudConfigEnabled()){
+    cloudSetStatus("☁️ Nube no configurada: juega en local, tu progreso se guarda en este móvil");
+    return;
+  }
+  cloudSetStatus("☁️ Conectando con Google…");
+  cloudEnsureFirebase().then(function(){
+    cloudStartAuthListener();
+    return window.firebase.auth().signInWithPopup(new window.firebase.auth.GoogleAuthProvider());
+  }).then(function(res){
+    if (res && res.user) cloudHandleAuth(res.user);
+  }).catch(function(err){
+    var code = (err && err.code) || "";
+    if (code === "auth/popup-closed-by-user"){
+      cloudSetStatus("☁️ Se cerró la ventana de Google. Vuelve a intentarlo si quieres entrar.");
+    } else if (code === "auth/network-request-failed"){
+      cloudSetStatus("⚠️ Sin conexión: no se pudo entrar con Google. Juega en local.");
+    } else if (code === "auth/cancelled-popup-request" || code === "auth/popup-blocked"){
+      cloudSetStatus("⚠️ El navegador bloqueó la ventana de Google. Permite las ventanas emergentes y vuelve a intentarlo.");
+    } else {
+      cloudSetStatus("⚠️ No se pudo entrar con Google. Juega en local, tu progreso se guarda en este móvil.");
+    }
+  });
+}
+function cloudLoginApple(){
+  if (!cloudConfigEnabled()){
+    cloudSetStatus("☁️ Nube no configurada: juega en local, tu progreso se guarda en este móvil");
+    return;
+  }
+  cloudSetStatus("🍎 Conectando con Apple…");
+  cloudEnsureFirebase().then(function(){
+    cloudStartAuthListener();
+    return window.firebase.auth().signInWithPopup(new window.firebase.auth.OAuthProvider("apple.com"));
+  }).then(function(res){
+    if (res && res.user) cloudHandleAuth(res.user);
+  }).catch(function(){
+    /* Apple exige en Firebase un proveedor Apple configurado con Services ID,
+       y eso necesita una cuenta de desarrollador de Apple de pago (99 USD/año).
+       Sin eso, Apple siempre dará error: usa Google o email. */
+    cloudSetStatus("⚠️ Apple no está configurado: entrar con Apple necesita una cuenta de desarrollador de Apple de pago (99 USD/año) y un Services ID en Firebase. Prueba con Google o con email.");
+  });
+}
+function cloudEmailValid(mail){
+  return typeof mail === "string" && /^\S+@\S+\.\S+$/.test(mail.trim());
+}
+function cloudLoginEmail(isSignUp){
+  var mailEl = cloudEl("cloudEmail");
+  var passEl = cloudEl("cloudPassword");
+  var mail = mailEl ? mailEl.value.trim() : "";
+  var pass = passEl ? passEl.value : "";
+  if (!cloudEmailValid(mail)){
+    cloudSetStatus("✉️ Escribe un email válido, por ejemplo tu@email.com.");
+    return;
+  }
+  if (!pass || pass.length < 6){
+    cloudSetStatus("✉️ La contraseña tiene que tener 6 caracteres o más.");
+    return;
+  }
+  if (!cloudConfigEnabled()){
+    cloudSetStatus("☁️ Nube no configurada: juega en local, tu progreso se guarda en este móvil");
+    return;
+  }
+  cloudSetStatus(isSignUp ? "✉️ Creando tu cuenta…" : "✉️ Entrando con email…");
+  cloudEnsureFirebase().then(function(){
+    cloudStartAuthListener();
+    var auth = window.firebase.auth();
+    if (isSignUp) return auth.createUserWithEmailAndPassword(mail, pass);
+    return auth.signInWithEmailAndPassword(mail, pass);
+  }).then(function(res){
+    if (passEl) passEl.value = "";
+    if (res && res.user) cloudHandleAuth(res.user);
+  }).catch(function(err){
+    if (passEl) passEl.value = "";
+    var code = (err && err.code) || "";
+    if (code === "auth/email-already-in-use"){
+      cloudSetStatus("✉️ Ese email ya tiene cuenta: pulsa «Entrar» en vez de «Crear cuenta».");
+    } else if (code === "auth/invalid-email"){
+      cloudSetStatus("✉️ Ese email no es válido. Revísalo y vuelve a intentarlo.");
+    } else if (code === "auth/weak-password"){
+      cloudSetStatus("✉️ Esa contraseña es muy débil: usa 6 caracteres o más.");
+    } else if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential"){
+      cloudSetStatus("✉️ Email o contraseña incorrectos. Si no tienes cuenta, pulsa «Crear cuenta».");
+    } else if (code === "auth/network-request-failed"){
+      cloudSetStatus("⚠️ Sin conexión: no se pudo entrar con email. Juega en local.");
+    } else {
+      cloudSetStatus("⚠️ No se pudo entrar con email. Juega en local, tu progreso se guarda en este móvil.");
+    }
+  });
+}
+function cloudLogout(){
+  var done = function(){
+    cloudClearLocalSession();
+    cloudSetStatus(cloudConfigEnabled()
+      ? "☁️ Sesión cerrada: juega en local, tu progreso se guarda en este móvil"
+      : "☁️ Nube no configurada: juega en local, tu progreso se guarda en este móvil");
+  };
+  try {
+    if (window.firebase && window.firebase.auth && window.firebase.apps && window.firebase.apps.length){
+      window.firebase.auth().signOut().then(done).catch(done);
+    } else { done(); }
+  } catch (e){ done(); }
+}
+
+/* ---------- Arranque de la nube (no bloquea JUGAR) ---------- */
+function cloudInit(){
+  var g = cloudEl("btnCloudGoogle");
+  if (g) g.addEventListener("click", cloudLoginGoogle);
+  var a = cloudEl("btnCloudApple");
+  if (a) a.addEventListener("click", cloudLoginApple);
+  var e = cloudEl("btnCloudEmail");
+  if (e) e.addEventListener("click", function(){
+    var box = cloudEl("cloudEmailBox");
+    if (!box) return;
+    box.style.display = (box.style.display === "none" || !box.style.display) ? "block" : "none";
+    if (box.style.display === "block"){
+      var mailEl = cloudEl("cloudEmail");
+      if (mailEl) mailEl.focus();
+    }
+  });
+  var si = cloudEl("btnCloudEmailSignIn");
+  if (si) si.addEventListener("click", function(){ cloudLoginEmail(false); });
+  var su = cloudEl("btnCloudEmailSignUp");
+  if (su) su.addEventListener("click", function(){ cloudLoginEmail(true); });
+  var lo = cloudEl("btnCloudLogout");
+  if (lo) lo.addEventListener("click", cloudLogout);
+
+  window.addEventListener("online", function(){
+    if (cloudUser && cloudFirebaseReady()) cloudFlushQueue();
+    else if (cloudQueueLength()){
+      cloudSetSync("⏳ Sin conexión — pendiente (" + cloudQueueLength() + ")");
+    }
+  });
+  window.addEventListener("offline", function(){
+    if (cloudQueueLength()){
+      cloudSetSync("⏳ Sin conexión — pendiente (" + cloudQueueLength() + ")");
+    }
+  });
+
+  if (!cloudConfigEnabled()){
+    /* Sin claves: la nube queda apagada y el SDK no se carga nunca. */
+    cloudSetStatus("☁️ Nube no configurada: juega en local, tu progreso se guarda en este móvil");
+    cloudUpdateButtons();
+    return;
+  }
+  /* Con claves: si había sesión guardada, intentar restaurarla.
+     Si no había sesión, no se carga el SDK hasta que se pulse un login. */
+  var sess = cloudReadLocalSession();
+  if (!sess || !sess.uid){
+    cloudSetStatus("☁️ Nube lista: entra con tu cuenta para guardar en la nube. Sin cuenta, juegas en local.");
+    cloudUpdateButtons();
+    return;
+  }
+  cloudSetStatus("☁️ Restaurando tu sesión de nube…");
+  cloudEnsureFirebase().then(function(){
+    cloudStartAuthListener();
+  }).catch(function(){
+    /* Sin SDK o sin sesión válida: se juega en local, sin bloquear nada. */
+    cloudSetStatus("☁️ No se pudo restaurar la sesión de nube: juega en local, tu progreso se guarda en este móvil");
+  });
+}
+try { cloudInit(); } catch (e){}
+</script>
 
 </body>
 </html>
