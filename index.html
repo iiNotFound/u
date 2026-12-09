@@ -466,6 +466,82 @@ html,body{background:#05030f}
   .card .big{width:52px;height:52px;font-size:28px}
 }
 
+
+/* ================================================================
+   DISEÑO 2026-12-10 · solo aspecto (portada, héroes, HUD, paneles)
+   + motor Three.js r160: ACES 1.28, niebla por momento, charcos de
+   luz de farola, agua con movimiento. Sin CDN, sin librerías nuevas.
+   No cambia posiciones de botones, IDs, guardado, nube ni lógica.
+   ================================================================ */
+.cn-eyebrow{letter-spacing:4px;font-size:11px;font-weight:900;color:#7df9ff;
+  text-transform:uppercase;text-align:center;margin:2px 0 0}
+.cn-subtitle{text-align:center!important;font-size:15px!important;color:#e8ecff!important;
+  margin:6px 0 0!important}
+.cn-skyline{height:86px;margin:14px -18px 0;pointer-events:none;
+  background:
+    radial-gradient(220px 60px at 20% 100%,rgba(255,43,214,.55),transparent 70%),
+    radial-gradient(260px 70px at 75% 100%,rgba(0,229,255,.5),transparent 70%),
+    radial-gradient(180px 50px at 50% 100%,rgba(252,238,10,.4),transparent 70%),
+    repeating-linear-gradient(90deg,transparent 0 18px,#0a0d1f 18px 34px,transparent 34px 52px,#0a0d1f 52px 60px);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 45%);
+  mask-image:linear-gradient(180deg,transparent,#000 45%);
+  border-bottom:2px solid rgba(0,229,255,.5);
+  box-shadow:0 6px 24px rgba(0,229,255,.25)}
+.overlay h1{animation:cnNeonPulse 3.2s ease-in-out infinite}
+@keyframes cnNeonPulse{0%,100%{filter:drop-shadow(0 0 10px rgba(0,229,255,.4)) drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+  50%{filter:drop-shadow(0 0 22px rgba(255,43,214,.55)) drop-shadow(0 2px 0 rgba(0,0,0,.6))}}
+@media (prefers-reduced-motion:reduce){.overlay h1{animation:none}}
+#btnStart{font-size:20px!important;padding:18px!important;letter-spacing:2px;
+  text-transform:uppercase}
+#btnStart:active{transform:scale(.97)}
+#btnContinue,#btnImportStart{font-size:15px}
+#cloudPanel{border-radius:16px!important;background:linear-gradient(165deg,rgba(0,229,255,.12),rgba(10,16,34,.9))!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 18px rgba(0,229,255,.15)}
+#cloudPanel .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#cloudPanel .row .btn{margin:0;min-height:44px}
+#cloudStatus{border-radius:10px;background:rgba(8,12,28,.85);padding:8px 10px;
+  border:1px solid rgba(0,229,255,.3)}
+.faceCv{width:72px;height:72px;border-radius:50%;border:2px solid var(--fac);
+  box-shadow:0 0 14px var(--fac);background:#0b0d1a;display:block;margin-bottom:8px}
+.card:has(.faceCv) .big{display:none}
+.card.sel::after{content:"✓ ELEGIDO";position:absolute;top:10px;right:10px;
+  padding:4px 9px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:1px;
+  color:#0a0820;background:linear-gradient(90deg,#ffe94a,#f5c400);
+  box-shadow:0 0 14px rgba(252,238,10,.55)}
+.card .big{width:72px;height:72px;font-size:36px}
+.heroUnlock{font-size:12px!important}
+.gunGlyph{font-weight:900;letter-spacing:1px;color:#7df9ff;margin-right:6px;
+  text-shadow:0 0 8px rgba(0,229,255,.7);white-space:nowrap}
+#hud{padding:12px 14px}
+#emotionBox{display:inline-block;margin-top:4px;padding:3px 9px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-size:12px}
+#coins{display:inline-block;margin-top:4px;padding:3px 9px;border-radius:999px;
+  background:rgba(252,238,10,.14);border:1px solid rgba(252,238,10,.4)}
+#grafCount{font-size:12px;opacity:.9}
+.bar{height:8px}
+#weaponPanel{padding:10px 12px}
+.btn{min-height:44px}
+#panelTabs button{min-height:44px}
+#panelClose{min-width:44px;min-height:44px}
+.tbtn{box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12),0 0 10px rgba(0,229,255,.18)}
+#btnFire{box-shadow:0 0 22px rgba(255,43,214,.55)}
+#btnAbility{box-shadow:0 0 18px rgba(0,229,255,.55)}
+#btnUlt{box-shadow:0 0 18px rgba(180,92,255,.55)}
+#adminBox{border-radius:18px}
+#adminBox .btn{min-height:44px}
+#saveSummary{font-size:14px}
+@media (max-width:480px){
+  .overlay h1{font-size:clamp(30px,10vw,40px)}
+  .cn-skyline{height:64px}
+  #cloudPanel .row{grid-template-columns:1fr 1fr}
+  .faceCv{width:64px;height:64px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .overlay h1{font-size:30px}
+  .cn-skyline{height:48px}
+  #btnStart{padding:14px!important}
+}
+
 </style>
 </head>
 <body>
@@ -625,7 +701,10 @@ html,body{background:#05030f}
 <!-- Pantalla inicial -->
 <div id="startScreen" class="overlay">
   <div class="overlayInner">
+    <div class="cn-eyebrow">RPG · Mundo abierto · Terror ECHO</div>
     <h1>CIUDAD <span>NEÓN</span> · RECONSTRUIDO</h1>
+    <p class="cn-subtitle">12 héroes · 5 distritos · Misiones, trabajos y grafitis · Guardado en la nube</p>
+    <div class="cn-skyline" aria-hidden="true"></div>
     <p>🌃 <b>Mundo abierto</b> para explorar a pie y en coche: 5 distritos, calles, tiendas, casas,
     El Refugio y puntos de interés. Elige entre los 12 héroes originales en 3 facciones (Guardianes, Mercenarios y Criminales), acepta misiones, trabaja de repartidor o taxista,
     pinta grafitis, patina en skate y sube de nivel. Los demás jugadores del chat son simulados:
@@ -1224,9 +1303,12 @@ function glowK(k){
 function setEnv(){
   var e = ENV[envIdx];
   scene.background = new THREE.Color(e[2]);
-  scene.fog = new THREE.Fog(e[2], 40, 230);
+  /* DISEÑO: niebla según el momento — de noche más cerca y densa, de día más lejos. */
+  var fogFar = e[0] === "Noche" ? 190 : e[0] === "Día" ? 260 : 220;
+  var fogNear = e[0] === "Noche" ? 35 : 55;
+  scene.fog = new THREE.Fog(e[2], fogNear, fogFar);
   hemi.intensity = e[3]; sun.intensity = e[4];
-  glowK(Math.max(0.05, 1.25 - e[4] * 1.2));
+  glowK(Math.max(0.05, 1.45 - e[4] * 1.3)); /* DISEÑO: neón con más presencia de noche */
 }
 
 /* ---------- Texturas procedurales compartidas ----------
@@ -1401,15 +1483,172 @@ var SKIN_COLORS = [0xffd9b0, 0xe8b98a, 0xc68642, 0x8d5524, 0xf1c9a5];
 var HAIR_COLORS = [0x2a1a10, 0x5a3a1a, 0xd8b45a, 0x111111, 0x8a2a1a];
 var PANT_COLORS = [0x2a2f55, 0x3a3a3a, 0x4a3a2a, 0x1f4a5a, 0x6a2a3a, 0x2a5a3a, 0xd8d8d8];
 
+
+/* ================================================================
+   DISEÑO-2026-12-10 · CARAS CON DETALLES (procedural, sin modelos)
+   Cada héroe tiene tono de piel, pelo/casco/máscara, ojos, cejas,
+   boca y un detalle propio. Los ciudadanos/enemigos usan cara
+   genérica (ojos, cejas, nariz, boca). Geometría compartida para
+   no bajar los FPS: ojos/cejas/nariz/boca usan las mismas geometrías.
+   La cara está en el frente de la cabeza: se ve cuando el personaje
+   mira a cámara (NPC, enemigos, compañeros, giro de cámara) y en el
+   retrato dibujado de la tarjeta de héroe en la portada.
+   ================================================================ */
+var FACE_SPECS = {
+  vortex:  { skin: 0xd9b48f, hair: 0x3a2a5a, eye: 0x00e5ff, visor: true,  acc: "none",     browAng: 0.15 },
+  tempest: { skin: 0xe8b98a, hair: 0xfcee0a, eye: 0x35a7ff, visor: false, acc: "spikes",   browAng: 0.3 },
+  titan:   { skin: 0xc68642, hair: 0x111111, eye: 0x00e5ff, visor: true,  acc: "buzz",     browAng: 0.1 },
+  spectra: { skin: 0xf1c9a5, hair: 0x8a1a5a, eye: 0xff2bd6, visor: false, acc: "mask",     browAng: -0.15 },
+  razor:   { skin: 0xe8b98a, hair: 0xff3b30, eye: 0xff3b30, visor: false, acc: "mohawk",   browAng: 0.4 },
+  medusa:  { skin: 0xf1c9a5, hair: 0x2f9a4f, eye: 0x37e08b, visor: false, acc: "bun",      browAng: -0.1 },
+  phantom: { skin: 0xd9b48f, hair: 0x555566, eye: 0xff2244, visor: true,  acc: "hood",     browAng: 0.2 },
+  brutal:  { skin: 0x8d5524, hair: 0x111111, eye: 0xff9f1c, visor: false, acc: "beard",    browAng: 0.35 },
+  king:    { skin: 0xc68642, hair: 0x111111, eye: 0xffd54a, visor: false, acc: "crown",    browAng: 0.05 },
+  venom:   { skin: 0xe8b98a, hair: 0x2a7a2a, eye: 0x7dff2a, visor: false, acc: "ponytail", browAng: 0.25 },
+  glitch:  { skin: 0xd9b48f, hair: 0x00f0ff, eye: 0x00f0ff, visor: true,  acc: "headset",  browAng: 0.1 },
+  reaper:  { skin: 0xe8d9c5, hair: 0x111111, eye: 0xff2244, visor: false, acc: "hoodmask", browAng: 0.3 }
+};
+function cnFaceSpec(faceId, color){
+  if (faceId && FACE_SPECS[faceId]) return FACE_SPECS[faceId];
+  var skins = [0xffd9b0, 0xe8b98a, 0xc68642, 0x8d5524, 0xf1c9a5];
+  var hairs = [0x2a1a10, 0x5a3a1a, 0xd8b45a, 0x111111, 0x8a2a1a];
+  var k = Math.abs(color || 0) % 5;
+  return { skin: skins[k], hair: hairs[k], eye: 0x222222, visor: false, acc: "none", browAng: 0.1 };
+}
+var _FACE_CACHE = null;
+function faceMats(){
+  if (_FACE_CACHE) return _FACE_CACHE;
+  _FACE_CACHE = {
+    eyeGeo: new THREE.SphereGeometry(0.021, 8, 6),
+    eyeMat: new THREE.MeshBasicMaterial({ color: 0xffffff }),
+    pupilGeo: new THREE.SphereGeometry(0.011, 6, 5),
+    pupilMat: new THREE.MeshBasicMaterial({ color: 0x111111 }),
+    browGeo: new THREE.BoxGeometry(0.055, 0.012, 0.012),
+    browMat: new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: 0.7 }),
+    noseGeo: new THREE.BoxGeometry(0.025, 0.05, 0.02),
+    smileGeo: new THREE.TorusGeometry(0.035, 0.007, 6, 12, Math.PI),
+    smileMat: new THREE.MeshBasicMaterial({ color: 0x8a3a3a }),
+    darkMat: new THREE.MeshStandardMaterial({ color: 0x14141c, roughness: 0.6 }),
+    goldMat: new THREE.MeshStandardMaterial({ color: 0xd8b45a, metalness: 0.9, roughness: 0.25 })
+  };
+  return _FACE_CACHE;
+}
+/* Arma con detalles por arquetipo: cañón, culata, cargador, mira, tira neón.
+   Solo se usa detallada en el jugador y los compañeros (3 armas en total);
+   ciudadanos/enemigos/policía siguen con la caja simple de antes. */
+function makeGunGroup(arch, accent){
+  var g = new THREE.Group();
+  var dark = new THREE.MeshStandardMaterial({ color: 0x14141c, roughness: 0.45, metalness: 0.6 });
+  var mid = new THREE.MeshStandardMaterial({ color: 0x3a3f55, roughness: 0.4, metalness: 0.7 });
+  var glow = new THREE.MeshStandardMaterial({ color: accent, emissive: accent, emissiveIntensity: 2.2 });
+  var a = (arch || "").toLowerCase();
+  function box(w, h, d, mat, x, y, z){ var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); g.add(m); return m; }
+  if (a.indexOf("cuchillas") >= 0){
+    var b1 = box(0.03, 0.05, 0.85, glow, -0.09, 0, 0.3); b1.rotation.y = 0.12;
+    var b2 = box(0.03, 0.05, 0.85, glow, 0.09, 0, 0.3); b2.rotation.y = -0.12;
+    box(0.07, 0.1, 0.2, dark, 0, 0, -0.15); return g;
+  }
+  if (a.indexOf("francotirador") >= 0){
+    box(0.09, 0.11, 0.7, mid, 0, 0, 0); box(0.045, 0.045, 0.85, dark, 0, 0.02, 0.7);
+    var scope = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.3, 10), dark);
+    scope.rotation.x = Math.PI / 2; scope.position.set(0, 0.1, 0.05); g.add(scope);
+    box(0.06, 0.16, 0.09, dark, 0, -0.12, -0.05); box(0.08, 0.1, 0.3, dark, 0, 0, -0.45);
+    box(0.02, 0.02, 0.68, glow, 0.05, 0.05, 0.1); return g;
+  }
+  if (a.indexOf("escopeta") >= 0){
+    box(0.11, 0.13, 0.55, mid, 0, 0, 0); box(0.07, 0.07, 0.5, dark, 0, 0.03, 0.5);
+    box(0.09, 0.06, 0.22, dark, 0, -0.06, 0.25); box(0.06, 0.16, 0.09, dark, 0, -0.12, -0.05);
+    box(0.08, 0.1, 0.28, dark, 0, 0, -0.4); box(0.02, 0.02, 0.5, glow, 0.06, 0.05, 0.1); return g;
+  }
+  if (a.indexOf("ametralladora") >= 0 || a.indexOf("cañón") >= 0 || a.indexOf("canon") >= 0){
+    box(0.12, 0.14, 0.7, mid, 0, 0, 0); box(0.06, 0.06, 0.6, dark, 0, 0.02, 0.6);
+    var drum = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 12), dark);
+    drum.rotation.z = Math.PI / 2; drum.position.set(0, -0.13, 0.05); g.add(drum);
+    box(0.07, 0.18, 0.1, dark, 0, -0.13, -0.1); box(0.09, 0.11, 0.32, dark, 0, 0, -0.48);
+    box(0.02, 0.02, 0.66, glow, 0.06, 0.06, 0.1); return g;
+  }
+  if (a.indexOf("subfusil") >= 0){
+    box(0.09, 0.11, 0.5, mid, 0, 0, 0); box(0.05, 0.05, 0.35, dark, 0, 0.01, 0.4);
+    box(0.06, 0.2, 0.1, dark, 0, -0.13, 0.05); box(0.07, 0.15, 0.09, dark, 0, -0.11, -0.08);
+    box(0.02, 0.02, 0.48, glow, 0.05, 0.05, 0.05); return g;
+  }
+  if (a.indexOf("fusil") >= 0 || a.indexOf("rifle") >= 0){
+    box(0.09, 0.12, 0.62, mid, 0, 0, 0); box(0.05, 0.05, 0.5, dark, 0, 0.02, 0.55);
+    box(0.06, 0.2, 0.1, dark, 0, -0.13, 0.08); box(0.07, 0.16, 0.09, dark, 0, -0.12, -0.08);
+    box(0.08, 0.1, 0.3, dark, 0, 0, -0.42); box(0.04, 0.05, 0.06, dark, 0, 0.09, 0.1);
+    box(0.02, 0.02, 0.6, glow, 0.05, 0.05, 0.1); return g;
+  }
+  if (a.indexOf("duales") >= 0){
+    [-0.09, 0.09].forEach(function(x){
+      box(0.06, 0.09, 0.3, mid, x, 0, 0.05); box(0.05, 0.14, 0.07, dark, x, -0.1, -0.05);
+      box(0.015, 0.015, 0.28, glow, x, 0.04, 0.05);
+    }); return g;
+  }
+  /* Pistola (por defecto). */
+  box(0.07, 0.1, 0.3, mid, 0, 0, 0.05); box(0.045, 0.045, 0.18, dark, 0, 0.01, 0.28);
+  box(0.06, 0.16, 0.08, dark, 0, -0.11, -0.05); box(0.02, 0.02, 0.28, glow, 0.04, 0.04, 0.05);
+  return g;
+}
+function gunGlyph(w){
+  var a = (w.arch || "").toLowerCase();
+  if (a.indexOf("francotirador") >= 0) return "━━━━◎";
+  if (a.indexOf("escopeta") >= 0) return "══▶";
+  if (a.indexOf("ametralladora") >= 0 || a.indexOf("cañón") >= 0 || a.indexOf("canon") >= 0) return "━━━▣";
+  if (a.indexOf("subfusil") >= 0) return "━━▶";
+  if (a.indexOf("fusil") >= 0 || a.indexOf("rifle") >= 0) return "━━━▶";
+  if (a.indexOf("cuchillas") >= 0) return "⚔⚔";
+  if (a.indexOf("duales") >= 0) return "━▶ ━▶";
+  return "━▶";
+}
+/* Retrato 2D de la cara del héroe para su tarjeta en la portada. */
+function drawHeroFace(cv, h){
+  try {
+    var g = cv.getContext("2d"); if (!g) return;
+    var s = cnFaceSpec(h.id, h.color);
+    g.clearRect(0, 0, 72, 72);
+    g.fillStyle = "#0b0d1a"; g.fillRect(0, 0, 72, 72);
+    var skin = "#" + s.skin.toString(16).padStart(6, "0");
+    var hair = "#" + s.hair.toString(16).padStart(6, "0");
+    var eye = "#" + s.eye.toString(16).padStart(6, "0");
+    g.fillStyle = skin; g.beginPath(); g.arc(36, 38, 24, 0, 7); g.fill();
+    g.fillStyle = hair; g.beginPath(); g.arc(36, 30, 24, Math.PI, 0); g.fill();
+    if (s.acc === "mohawk"){ g.fillStyle = hair; g.fillRect(33, 2, 6, 22); }
+    if (s.acc === "spikes"){ g.fillStyle = hair; [[24, 8], [36, 2], [48, 8]].forEach(function(p){ g.beginPath(); g.moveTo(p[0] - 5, p[1] + 8); g.lineTo(p[0], p[1]); g.lineTo(p[0] + 5, p[1] + 8); g.fill(); }); }
+    if (s.acc === "crown"){ g.fillStyle = "#d8b45a"; g.fillRect(18, 8, 36, 8); [[20, 8], [32, 8], [44, 8]].forEach(function(p){ g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0] + 4, p[1] - 8); g.lineTo(p[0] + 8, p[1]); g.fill(); }); }
+    if (s.acc === "hood" || s.acc === "hoodmask"){ g.fillStyle = "#14141c"; g.beginPath(); g.arc(36, 38, 27, Math.PI, 0); g.fill(); g.fillStyle = skin; g.beginPath(); g.arc(36, 40, 19, 0, 7); g.fill(); }
+    if (s.visor){
+      g.fillStyle = eye; g.fillRect(16, 34, 40, 7);
+      g.fillStyle = "rgba(255,255,255,.7)"; g.fillRect(20, 35, 8, 3);
+    } else {
+      g.fillStyle = "#fff";
+      g.beginPath(); g.arc(28, 38, 4.5, 0, 7); g.fill(); g.beginPath(); g.arc(44, 38, 4.5, 0, 7); g.fill();
+      g.fillStyle = "#111";
+      g.beginPath(); g.arc(28, 38, 2, 0, 7); g.fill(); g.beginPath(); g.arc(44, 38, 2, 0, 7); g.fill();
+      g.strokeStyle = "#2a1a10"; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(23, 30); g.lineTo(33, 31); g.stroke();
+      g.beginPath(); g.moveTo(49, 30); g.lineTo(39, 31); g.stroke();
+    }
+    if (s.acc === "mask" || s.acc === "hoodmask"){
+      g.fillStyle = s.acc === "mask" ? "#8a1a5a" : "#e8e8e8";
+      g.fillRect(18, 48, 36, 12);
+    } else {
+      g.strokeStyle = "#8a3a3a"; g.lineWidth = 2;
+      g.beginPath(); g.arc(36, 50, 7, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+    }
+    if (s.acc === "beard"){ g.fillStyle = "#111"; g.fillRect(20, 50, 32, 10); }
+  } catch (e){}
+}
+
 /* ---------- Personajes y coches (mallas redondeadas, no estilo Roblox) ---------- */
-function makeCharMesh(color, accent){
+function makeCharMesh(color, accent, faceId, gunArch, detailedGun){
   var grp = new THREE.Group();
   var mat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.32, metalness: 0.5 });
   var dark = new THREE.MeshStandardMaterial({ color: 0x141a28, roughness: 0.6, metalness: 0.3 });
   dark.userData.keep = true;   /* piernas y pistola no cambian con la ropa */
   var glow = new THREE.MeshStandardMaterial({ color: accent, emissive: accent, emissiveIntensity: 2.2 });
   glow.userData.keep = true;   /* franja y visor mantienen el color del héroe */
-  var skin = new THREE.MeshStandardMaterial({ color: 0xd9b48f, roughness: 0.5 });
+  var _fs = cnFaceSpec(faceId, color); /* DISEÑO: tono de piel propio por héroe */
+  var skin = new THREE.MeshStandardMaterial({ color: _fs.skin, roughness: 0.5 });
   var pants = new THREE.MeshStandardMaterial({ color: 0x2a2f55, roughness: 0.6, metalness: 0.1 });
   var legs = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.62, 4, 10), pants);
   legs.position.y = 0.48; grp.add(legs);
@@ -1424,9 +1663,10 @@ function makeCharMesh(color, accent){
   head.position.y = 1.72; head.userData.part = "head"; grp.add(head);
   var visor = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.05), glow);
   visor.position.set(0, 1.74, 0.17); grp.add(visor);
+  visor.visible = !!_fs.visor; /* DISEÑO: visor solo en Vortex, Titan, Phantom y Glitch */
   /* Pelo, gorra y gafas (se personalizan en el panel Ropa). */
   var hair = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.55),
-    new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: 0.6 }));
+    new THREE.MeshStandardMaterial({ color: _fs.hair, roughness: 0.6 })); /* DISEÑO: pelo con color propio */
   hair.position.set(0, 1.78, 0.02); hair.rotation.x = -0.28; grp.add(hair);
   var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.22, 0.09, 18),
     new THREE.MeshStandardMaterial({ color: 0xd04a4a, roughness: 0.4, metalness: 0.2 }));
@@ -1434,11 +1674,74 @@ function makeCharMesh(color, accent){
   var glasses = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.06, 0.05),
     new THREE.MeshStandardMaterial({ color: 0x111118, emissive: 0x00f0ff, emissiveIntensity: 0.9 }));
   glasses.position.set(0, 1.74, 0.19); glasses.visible = false; grp.add(glasses);
+  if (_fs.acc === "goggles") glasses.visible = true; /* DISEÑO: gafas de Venom en la frente */
+  /* DISEÑO-2026-12-10: cara con detalles — ojos, cejas, nariz, boca y detalle propio.
+     Geometría compartida (faceMats), sin luces nuevas, sin tapar la vista. */
+  (function buildFace(){
+    var F = faceMats();
+    if (!_fs.visor){
+      [-0.065, 0.065].forEach(function(ex){
+        var eye = new THREE.Mesh(F.eyeGeo, F.eyeMat); eye.position.set(ex, 1.74, 0.182); grp.add(eye);
+        var pup = new THREE.Mesh(F.pupilGeo, F.pupilMat); pup.position.set(ex, 1.74, 0.198); grp.add(pup);
+        var br = new THREE.Mesh(F.browGeo, F.browMat); br.position.set(ex, 1.795, 0.176);
+        br.rotation.z = _fs.browAng * (ex < 0 ? 1 : -1); grp.add(br);
+      });
+    }
+    var nose = new THREE.Mesh(F.noseGeo, skin); nose.position.set(0, 1.695, 0.186); grp.add(nose);
+    if (_fs.acc === "mask" || _fs.acc === "hoodmask"){
+      var maskMat = new THREE.MeshStandardMaterial({ color: _fs.acc === "mask" ? 0x8a1a5a : 0xe8e8e8, roughness: 0.6 });
+      var mask = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 0.04), maskMat);
+      mask.position.set(0, 1.64, 0.175); grp.add(mask);
+    } else {
+      var smile = new THREE.Mesh(F.smileGeo, F.smileMat); smile.position.set(0, 1.635, 0.172);
+      smile.rotation.z = Math.PI; grp.add(smile);
+    }
+    var acc = _fs.acc;
+    if (acc === "mohawk"){
+      var mh = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.3), new THREE.MeshStandardMaterial({ color: _fs.hair, roughness: 0.6 }));
+      mh.position.set(0, 1.95, 0.02); grp.add(mh);
+    } else if (acc === "spikes"){
+      [-0.09, 0, 0.09].forEach(function(sx){
+        var sp = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.16, 6), new THREE.MeshStandardMaterial({ color: _fs.hair, roughness: 0.6, emissive: _fs.hair, emissiveIntensity: 0.35 }));
+        sp.position.set(sx, 1.96, 0.02); grp.add(sp);
+      });
+    } else if (acc === "bun"){
+      var bun = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshStandardMaterial({ color: _fs.hair, roughness: 0.6 }));
+      bun.position.set(0, 1.98, -0.12); grp.add(bun);
+    } else if (acc === "ponytail"){
+      var pt = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshStandardMaterial({ color: _fs.hair, roughness: 0.6 }));
+      pt.position.set(0, 1.82, -0.22); grp.add(pt);
+      var streak = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.3, 0.03), new THREE.MeshStandardMaterial({ color: 0x7dff2a, emissive: 0x7dff2a, emissiveIntensity: 1 }));
+      streak.position.set(0, 1.7, -0.24); grp.add(streak);
+    } else if (acc === "crown"){
+      var crown = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.19, 0.09, 12), F.goldMat);
+      crown.position.set(0, 1.94, 0); grp.add(crown);
+      var must = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.015, 0.015), F.browMat);
+      must.position.set(0, 1.665, 0.18); grp.add(must);
+    } else if (acc === "beard"){
+      var beard = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.12, 0.03), F.browMat);
+      beard.position.set(0, 1.62, 0.172); grp.add(beard);
+    } else if (acc === "hood" || acc === "hoodmask"){
+      var hood = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.38, 12, 1, true), new THREE.MeshStandardMaterial({ color: 0x14141c, roughness: 0.8, side: THREE.DoubleSide }));
+      hood.position.set(0, 1.88, -0.02); grp.add(hood);
+    } else if (acc === "headset"){
+      var band = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.02, 6, 16, Math.PI), new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 1 }));
+      band.position.set(0, 1.74, 0); band.rotation.y = Math.PI / 2; grp.add(band);
+    } else if (acc === "mask"){
+      var longHair = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), new THREE.MeshStandardMaterial({ color: _fs.hair, roughness: 0.6 }));
+      longHair.scale.set(1, 1.15, 0.9); longHair.position.set(0, 1.76, -0.06); grp.add(longHair);
+    }
+    if (faceId === "razor"){
+      var scar = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.09, 0.008), new THREE.MeshBasicMaterial({ color: 0xff9a9a }));
+      scar.position.set(-0.065, 1.75, 0.19); scar.rotation.z = 0.4; grp.add(scar);
+    }
+  })();
   var armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.46, 4, 8), mat);
   armL.position.set(-0.34, 1.18, 0); armL.rotation.z = 0.22; grp.add(armL);
   var armR = armL.clone(); armR.position.x = 0.34; armR.rotation.z = -0.22; grp.add(armR);
-  var gun = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.1, 0.42), dark);
-  gun.position.set(0.34, 1.08, 0.25); grp.add(gun);
+  var gun = detailedGun ? makeGunGroup(gunArch || "Pistola", accent)
+    : new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.1, 0.42), dark);
+  gun.position.set(0.34, 1.08, 0.25); grp.add(gun); /* DISEÑO: arma detallada solo en jugador y compañeros */
   grp.userData.armR = armR; grp.userData.gun = gun; grp.userData.head = head;
   grp.userData.hair = hair; grp.userData.cap = cap; grp.userData.glasses = glasses;
   grp.userData.skinMat = skin; grp.userData.legsMat = pants; grp.userData.torsoMat = mat;
@@ -1479,6 +1782,12 @@ function makeCarMesh(color, glowColor){
   var lightB = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.09, 0.06),
     new THREE.MeshStandardMaterial({ color: 0xff2244, emissive: 0xff2244, emissiveIntensity: 2 }));
   lightB.position.set(0, 0.55, -2.16); grp.add(lightB);
+  /* DISEÑO: alerón y parrilla — detalle propio del coche (se ocultan en calidad Baja). */
+  window.__cnCarDetails = window.__cnCarDetails || [];
+  var spoiler = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.06, 0.5), dark);
+  spoiler.position.set(0, 1.08, -1.95); grp.add(spoiler); window.__cnCarDetails.push(spoiler);
+  var grille = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.12, 0.06), dark);
+  grille.position.set(0, 0.42, 2.16); grp.add(grille); window.__cnCarDetails.push(grille);
   var wg = new THREE.CylinderGeometry(0.36, 0.36, 0.24, 16);
   var wm = new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 0.85 });
   var rimGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.26, 12);
@@ -1528,7 +1837,7 @@ function buildWorld(){
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;   /* sombras suaves */
   renderer.useLegacyLights = true;                     /* intensidades clásicas */
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.28; /* DISEÑO-2026-12-10: ACES más luminoso */
   el("game").appendChild(renderer.domElement);
   clockT = new THREE.Clock();
 
@@ -1541,6 +1850,7 @@ function buildWorld(){
   sun.shadow.camera.top = 45; sun.shadow.camera.bottom = -45;
   sun.shadow.camera.near = 1; sun.shadow.camera.far = 160;
   sun.shadow.bias = -0.0006;
+  sun.shadow.radius = 4; /* DISEÑO: sombras suaves PCFSoft con radio */
   scene.add(sun); scene.add(sun.target);
   var hubGlow = new THREE.PointLight(0x00e5ff, 1.4, 90); hubGlow.position.set(0, 14, 0); scene.add(hubGlow);
   var pinkGlow = new THREE.PointLight(0xff2e7e, 1.0, 120); pinkGlow.position.set(120, 16, -120); scene.add(pinkGlow);
@@ -1551,14 +1861,14 @@ function buildWorld(){
   /* Suelo con la cuadrícula de calles en una sola textura. */
   var ground = new THREE.Mesh(
     new THREE.PlaneGeometry(1200, 1200),
-    new THREE.MeshStandardMaterial({ map: groundTexture(), roughness: 0.16, metalness: 0.6 }));  /* asfalto mojado: refleja el neón */
+    new THREE.MeshStandardMaterial({ map: groundTexture(), roughness: 0.1, metalness: 0.75 }) /* DISEÑO: asfalto más mojado y reflectante */);  /* asfalto mojado: refleja el neón */
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   CNMATS.ground = ground.material;   /* el pack le añade relieve de asfalto mojado al cargar */
   /* Mar en la costa (+z). */
   var sea = new THREE.Mesh(new THREE.PlaneGeometry(1200, 300),
-    new THREE.MeshPhongMaterial({ color: 0x1f6fb5, shininess: 120, specular: 0x99ccff }));
+    new THREE.MeshStandardMaterial({ color: 0x1f6fb5, roughness: 0.18, metalness: 0.55, transparent: true, opacity: 0.94 })); /* DISEÑO: agua con brillo metálico, se mueve en animate() */
   sea.rotation.x = -Math.PI / 2; sea.position.set(0, 0.08, 422); scene.add(sea);
-  CNMATS.sea = sea;   /* el pack le pone la textura de agua costera al cargar */
+  CNMATS.sea = sea; window.__cnSea = sea; /* DISEÑO: agua animada */   /* el pack le pone la textura de agua costera al cargar */
 
   buildBuildings();
   buildStreetProps();
@@ -1573,7 +1883,7 @@ function buildWorld(){
 
   /* Jugador. */
   playerGroup = new THREE.Group();
-  playerMesh = makeCharMesh(heroDef().color, heroDef().color);
+  playerMesh = makeCharMesh(heroDef().color, heroDef().color, heroDef().id, heroDef().weapon, true); /* DISEÑO: cara y arma del héroe */
   playerGroup.add(playerMesh);
   /* Brillo neón suave bajo los pies del jugador (sigue al grupo, no al mundo). */
   var pg = new THREE.Mesh(new THREE.CircleGeometry(1.25, 24),
@@ -2158,7 +2468,7 @@ function buildBuildings(){
   var mats = palettes.map(function(pal){
     var m = new THREE.MeshStandardMaterial({
       color: pal[1], map: winTex, emissive: 0xffffff, emissiveMap: winEmissive,
-      emissiveIntensity: 0.85, roughness: 0.4, metalness: 0.55 });  /* fachada oscura, neón vivo */
+      emissiveIntensity: 1.05, roughness: 0.35, metalness: 0.55 });  /* DISEÑO: fachada oscura, neón más vivo */
     glowMats.push(m); return m;
   });
   CNMATS.facade = mats;   /* el pack les añade relieve de fachada cyber al cargar */
@@ -2204,6 +2514,10 @@ function buildBuildings(){
       if (z === 0 && h > 20){ /* tira vertical de neón en rascacielos del centro */
         var vtrim = new THREE.Mesh(boxGeo(0.35, h * 0.9, 0.35), trimMats[Math.floor(Math.random() * 4)]);
         vtrim.position.set(cx + w / 2 + 0.1, h * 0.45, cz + dep / 2 + 0.1); scene.add(vtrim);
+      }
+      if (z === 0 && h > 20){ /* DISEÑO: cornisa neón a media altura en rascacielos del centro */
+        var mid = new THREE.Mesh(boxGeo(w + 0.4, 0.3, dep + 0.4), trimMats[Math.floor(Math.random() * 4)]);
+        mid.position.set(cx, h * 0.55, cz); scene.add(mid);
       }
       if (z === 2){ /* chimenea industrial */
         var chimMat = new THREE.MeshStandardMaterial({ color: 0x77777f, roughness: 0.55, metalness: 0.5 });
@@ -2270,6 +2584,23 @@ function buildStreetProps(){
   haloMat = new THREE.PointsMaterial({ map: haloTex, size: 7, vertexColors: true, transparent: true,
     blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.8 });
   var gl = new THREE.Points(gg, haloMat); gl.frustumCulled = false; scene.add(gl);
+  /* DISEÑO-2026-12-10: charcos de luz cálida bajo cada farola (1 InstancedMesh, sin luces nuevas)
+     y pasos de cebra neón en los 4 cruces de la plaza (1 InstancedMesh). */
+  try {
+    var poolGeo = new THREE.CircleGeometry(2.2, 16);
+    var poolMat = new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.10, blending: THREE.AdditiveBlending, depthWrite: false });
+    var pools = new THREE.InstancedMesh(poolGeo, poolMat, lampPos.length);
+    var _pd = new THREE.Object3D();
+    lampPos.forEach(function(l, i){ _pd.position.set(l.x, 0.05, l.z); _pd.rotation.set(-Math.PI / 2, 0, 0); _pd.updateMatrix(); pools.setMatrixAt(i, _pd.matrix); });
+    pools.frustumCulled = false; scene.add(pools); window.__cnLampPools = pools;
+    var crossGeo = new THREE.PlaneGeometry(7, 1.1);
+    var crossMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false });
+    var cross = new THREE.InstancedMesh(crossGeo, crossMat, 4);
+    [[27, 27], [-27, 27], [27, -27], [-27, -27]].forEach(function(cp, ci){
+      _pd.position.set(cp[0], 0.04, cp[1]); _pd.rotation.set(-Math.PI / 2, 0, ci % 2 ? Math.PI / 2 : 0); _pd.updateMatrix(); cross.setMatrixAt(ci, _pd.matrix);
+    });
+    cross.frustumCulled = false; scene.add(cross);
+  } catch (e){}
   /* Árboles low-poly instanciados (tronco + copa). */
   var treeSpots = [];
   for (var i = -5; i <= 5; i++) for (var k = -5; k <= 5; k++){
@@ -2352,6 +2683,9 @@ function makeRoom(X0, iw, id, wallColor, accent){
   var ex = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.4, 0.15),
     new THREE.MeshBasicMaterial({ color: accent }));
   ex.position.set(X0, 1.3, id / 2 - 0.1); scene.add(ex);
+  /* DISEÑO: tira neón en la pared del fondo del interior. */
+  var istrip = new THREE.Mesh(new THREE.BoxGeometry(iw * 0.6, 0.12, 0.06), new THREE.MeshBasicMaterial({ color: accent }));
+  istrip.position.set(X0, 4.4, -id / 2 + 0.15); scene.add(istrip);
   interiorWalls.push(
     { x: X0, z: -id / 2 - 1, hw: iw / 2 + 2, hd: 1 },
     { x: X0, z: id / 2 + 1, hw: iw / 2 + 2, hd: 1 },
@@ -2412,6 +2746,22 @@ function buildHousesAndShops(){
     var door = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.4, 0.2),
       new THREE.MeshStandardMaterial({ color: 0x2a1a14 }));
     door.position.set(fx, 1.5, fz); scene.add(door);
+    /* DISEÑO: pomo dorado, luz de porche, jardín y camino — sin tapar la puerta. */
+    var _out = Math.sign(dz) || 1;
+    var knob = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshStandardMaterial({ color: 0xd8b45a, metalness: 0.9, roughness: 0.25 }));
+    knob.position.set(fx - 0.55, 1.45, fz + _out * 0.15); scene.add(knob);
+    var porch = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), new THREE.MeshStandardMaterial({ color: 0xfff0b0, emissive: 0xffd9a0, emissiveIntensity: 2 }));
+    porch.position.set(fx, 3.0, fz + _out * 0.15); scene.add(porch);
+    var path = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 3), new THREE.MeshStandardMaterial({ color: 0x3a3f55, roughness: 0.9 }));
+    path.rotation.x = -Math.PI / 2; path.position.set(fx + dx * 1.8, 0.03, fz + dz * 1.8); scene.add(path);
+    [-3.2, 3.2].forEach(function(bx){
+      var bush = new THREE.Mesh(new THREE.SphereGeometry(0.7, 8, 6), new THREE.MeshLambertMaterial({ color: 0x2f7a3d }));
+      bush.position.set(x + bx, 0.6, fz + _out * 1.6); scene.add(bush);
+    });
+    if (!rf){
+      var chim = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.6, 0.8), new THREE.MeshStandardMaterial({ color: 0x8a5a4a, roughness: 0.7 }));
+      chim.position.set(x + w / 2 - 1, H + 1.2, z); scene.add(chim);
+    }
     for (var f = 0; f < fl; f++) [-2.8, 2.8].forEach(function(o){
       var wn = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.1, 0.12), whiteGlass);
       wn.position.set(x + o, 2 + 3.2 * f, fz); scene.add(wn);
@@ -2438,6 +2788,13 @@ function buildHousesAndShops(){
     var tv = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.4, 0.15),
       new THREE.MeshBasicMaterial({ color: ac }));
     tv.position.set(X0 - iw / 2 + 0.2, 2, 0); tv.rotation.y = Math.PI / 2; scene.add(tv);
+    /* DISEÑO: póster neón en la pared y lámpara de pie en el interior. */
+    var poster = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.2), new THREE.MeshBasicMaterial({ color: ac }));
+    poster.position.set(X0 + 2, 2.4, -id / 2 + 0.15); scene.add(poster);
+    var floorLamp = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 1.6, 8), new THREE.MeshStandardMaterial({ color: 0x333340, roughness: 0.5, metalness: 0.6 }));
+    floorLamp.position.set(X0 + iw / 2 - 1, 0.8, id / 2 - 1.5); scene.add(floorLamp);
+    var lampGlow = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), new THREE.MeshStandardMaterial({ color: 0xfff0b0, emissive: 0xffd9a0, emissiveIntensity: 2 }));
+    lampGlow.position.set(X0 + iw / 2 - 1, 1.7, id / 2 - 1.5); scene.add(lampGlow);
     fu(2.2, 0.6, 3.4, 0xcc4455, iw / 2 - 1.6, -id / 2 + 2.2);    /* cama */
     for (var k = 0; k <= i; k++) fu(0.7, 1.2, 0.7, 0x2f8a55, -iw / 2 + 0.8, id / 2 - 1 - k * 1.6);
     if (i > 1) fu(0.8, 1.1, 4, 0x555566, iw / 2 - 0.9, id / 2 - 3);
@@ -2471,6 +2828,19 @@ function buildHousesAndShops(){
         g.fillText(s.name.toUpperCase(), 128, 34);
       })) }));
     sign.position.set(cx, 6.3, fz + sg * 0.2); scene.add(sign);
+    /* DISEÑO: toldo neón, puerta de cristal, tira bajo el letrero y jardineras a los lados (sin tapar la puerta). */
+    var awn = new THREE.Mesh(new THREE.BoxGeometry(16, 0.25, 2.2), new THREE.MeshStandardMaterial({ color: s.color, emissive: s.color, emissiveIntensity: 0.55, roughness: 0.5 }));
+    awn.position.set(cx, 4.4, fz + sg * 1.1); scene.add(awn);
+    var sdoor = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.8, 0.1), new THREE.MeshStandardMaterial({ color: 0xaee6ff, roughness: 0.1, metalness: 0.8, transparent: true, opacity: 0.65 }));
+    sdoor.position.set(cx, 1.7, fz + sg * 0.1); scene.add(sdoor);
+    var sstrip = new THREE.Mesh(new THREE.BoxGeometry(14, 0.18, 0.1), new THREE.MeshBasicMaterial({ color: s.color }));
+    sstrip.position.set(cx, 4.7, fz + sg * 0.25); scene.add(sstrip);
+    [-9, 9].forEach(function(px){
+      var planter = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.7, 1.4), new THREE.MeshStandardMaterial({ color: 0x3a3f55, roughness: 0.8 }));
+      planter.position.set(cx + px, 0.35, fz + sg * 1.6); scene.add(planter);
+      var pbush = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), new THREE.MeshLambertMaterial({ color: 0x2f7a3d }));
+      pbush.position.set(cx + px, 1.0, fz + sg * 1.6); scene.add(pbush);
+    });
     for (var o = -7; o <= 7; o += 14){
       var wn = new THREE.Mesh(new THREE.BoxGeometry(5, 2.4, 0.12), whiteGlass);
       wn.position.set(cx + o, 2.6, fz + sg * 0.05); scene.add(wn);
@@ -2532,9 +2902,14 @@ function buildParkourProps(){
   var mat = new THREE.MeshStandardMaterial({ color: 0x2a3048, roughness: 0.6, metalness: 0.4 });
   CNMATS.metal.push(mat);   /* kioscos: metal industrial del pack al cargar */
   /* kioscos bajos junto a la plaza */
-  [[30, 18], [-30, 18], [30, -18], [-30, -18]].forEach(function(p){
+  [[30, 18], [-30, 18], [30, -18], [-30, -18]].forEach(function(p, ki){
     var k = new THREE.Mesh(new THREE.BoxGeometry(4, 3.5, 3), mat);
     k.position.set(p[0], 1.75, p[1]); k.castShadow = true; scene.add(k);
+    /* DISEÑO: toldo neón y ventanilla en cada kiosco. */
+    var kawn = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.15, 1.6), new THREE.MeshBasicMaterial({ color: [0xff2bd6, 0x00e5ff, 0xfcee0a, 0x37e08b][ki] }));
+    kawn.position.set(p[0], 3.6, p[1] + 0.6); scene.add(kawn);
+    var kwin = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.0, 0.08), new THREE.MeshBasicMaterial({ color: 0xaee6ff }));
+    kwin.position.set(p[0], 2.1, p[1] + 1.55); scene.add(kwin);
     buildings.push({ x: p[0], z: p[1], hw: 2, hd: 1.5, h: 3.5 });
   });
   /* muros bajos en el parque */
@@ -2946,7 +3321,7 @@ function spawnEnemy(x, z, elite){
 }
 function spawnCompanion(heroId, idx){
   var h = heroDef(heroId);
-  var m = makeCharMesh(h.color, h.color);
+  var m = makeCharMesh(h.color, h.color, h.id, h.weapon, true); /* DISEÑO: cara y arma del compañero */
   var p = playerPos();
   m.position.set(p.x + (idx === 0 ? -2.5 : 2.5), 0, p.z + 2); scene.add(m);
   var bar = healthBar(0x37e08b); bar.position.y = 2.15; m.add(bar);
@@ -4133,7 +4508,7 @@ function selectHero(id){
   var oldPos = playerGroup.position.clone(), oldRot = playerGroup.rotation.y;
   scene.remove(playerGroup);
   playerGroup = new THREE.Group();
-  playerMesh = makeCharMesh(heroDef().color, heroDef().color);
+  playerMesh = makeCharMesh(heroDef().color, heroDef().color, heroDef().id, heroDef().weapon, true); /* DISEÑO: cara y arma del héroe */
   playerMesh.userData.gun.visible = !P.holstered;
   playerGroup.add(playerMesh);
   playerGroup.position.copy(oldPos); playerGroup.rotation.y = oldRot;
@@ -4936,7 +5311,7 @@ function openPanel(type){
     WEAPONS.forEach(function(w){
       var owned = P.weapons.indexOf(w.id) >= 0;
       var row = document.createElement("div"); row.className = "itemRow";
-      row.innerHTML = "<div class='grow'><b>" + w.name + "</b> <span class='chip rar-" + w.rarity + "'>" +
+      row.innerHTML = "<div class='grow'><span class='gunGlyph'>" + gunGlyph(w) + "</span><b>" + w.name + "</b> <span class='chip rar-" + w.rarity + "'>" +
         RARITY[w.rarity].label + "</span> <span class='chip'>" + ELEMENTS[w.elem].label + "</span>" +
         "<small>" + w.arch + " · Daño " + Math.round(w.dmg * RARITY[w.rarity].mult) +
         " · Cargador " + magSize(w) + (owned ? " · Mejora nv." + (P.weaponUpgrades[w.id] || 0) + " (+15% daño por nivel)" : "") +
@@ -5105,7 +5480,7 @@ function openPanel(type){
     B.appendChild(sg);
     WEAPONS.filter(function(w){ return P.weapons.indexOf(w.id) >= 0; }).forEach(function(w){
       var row = document.createElement("div"); row.className = "itemRow";
-      row.innerHTML = "<div class='grow'><b>" + w.name + "</b> <span class='chip rar-" + w.rarity + "'>" +
+      row.innerHTML = "<div class='grow'><span class='gunGlyph'>" + gunGlyph(w) + "</span><b>" + w.name + "</b> <span class='chip rar-" + w.rarity + "'>" +
         RARITY[w.rarity].label + "</span> <span class='chip'>" + ELEMENTS[w.elem].label + "</span>" +
         "<small>" + w.arch + " · Daño " + weaponDamage(w) + " · Cadencia " + w.rate + " ms · Cargador " +
         magSize(w) + " · Mejora nv." + (P.weaponUpgrades[w.id] || 0) + "</small></div>";
@@ -5456,7 +5831,7 @@ function renderHeroGrid(){
       card.className = "card fac-" + facCls + (P.heroId === h.id && un ? " sel" : "") + (un ? "" : " locked");
       card.style.setProperty("--fac", hexCol);
       var w = weaponDef(h.weapon);
-      card.innerHTML = "<div class='big'>" + h.icon + "</div><span class='heroUnlock'>✓ DESBLOQUEADO</span><h3>" + h.name + " · " + h.role + "</h3><p>" + h.desc + "</p>" +
+      card.innerHTML = "<canvas class='faceCv' width='72' height='72'></canvas><div class='big'>" + h.icon + "</div><span class='heroUnlock'>✓ DESBLOQUEADO</span><h3>" + h.name + " · " + h.role + "</h3><p>" + h.desc + "</p>" +
         "<span class='chip'>" + h.faction + "</span><span class='chip rar-" + h.rarity + "'>" + RARITY[h.rarity].label + "</span>" +
         "<span class='chip'>❤ " + h.hp + "</span><span class='chip'>🛡 " + h.shield + "</span>" +
         "<span class='chip'>" + h.ability + " (" + h.cd + " s)</span>" +
@@ -5466,6 +5841,7 @@ function renderHeroGrid(){
         "<p><b>Pasiva:</b> " + h.passiveDesc + "</p>" +
         (un ? "" : "<p>🔒 " + unlockText(h) + "</p>");
       if (un) card.addEventListener("click", function(){ P.heroId = h.id; renderHeroGrid(); });
+      var _cv = card.querySelector(".faceCv"); if (_cv) drawHeroFace(_cv, h); /* DISEÑO: retrato de la cara en la tarjeta */
       g.appendChild(card);
     });
   });
@@ -5498,7 +5874,7 @@ function updateAmmoHud(){
 }
 function updateWeaponHud(){
   var w = currentWeapon();
-  el("weaponName").innerHTML = w.name + ' <span class="chip rar-' + w.rarity + '">' +
+  el("weaponName").innerHTML = gunGlyph(w) + " " + w.name + ' <span class="chip rar-' + w.rarity + '">' +
     RARITY[w.rarity].label + "</span> <span class='chip'>" + ELEMENTS[w.elem].label + "</span>";
   el("weaponMeta").textContent = w.arch + " · Daño " + weaponDamage(w) +
     " · Mejora nv." + (P.weaponUpgrades[w.id] || 0) +
@@ -5547,6 +5923,13 @@ function animate(){
   if (!renderer) return;
   if (started && !gamePaused){
     P.playSeconds += dt;
+    /* DISEÑO-2026-12-10: agua con movimiento y faros más fuertes de noche (sin luces nuevas). */
+    try {
+      if (window.__cnSea && window.__cnSea.material && window.__cnSea.material.map && window.qualityLevel !== "Baja"){
+        window.__cnSea.material.map.offset.x += dt * 0.012; window.__cnSea.material.map.offset.y += dt * 0.006;
+      }
+      if (typeof carBeamMat !== "undefined" && carBeamMat) carBeamMat.opacity = 0.05 + Math.max(0, 1.15 - sun.intensity) * 0.09;
+    } catch (e){}
     /* Ciclo día/noche automático (90 s por día) cuando está activado. */
     if (envIdx === 3){
       cycleT = (cycleT + dt / 90) % 1;
@@ -6068,6 +6451,13 @@ function setQuality(level){
     try { window.__flowersMesh.geometry.setDrawRange(0, Math.floor(window.__flowersFull * f)); } catch (e){}
   }
   (window.__puddles || []).forEach(function(m){ m.visible = level !== "Baja"; });
+  /* DISEÑO: la calidad también regula sombras, halos neón, charcos de farola y detalles de coche. */
+  try {
+    if (typeof renderer !== "undefined" && renderer){ renderer.shadowMap.enabled = level !== "Baja"; }
+    if (typeof haloMat !== "undefined" && haloMat){ haloMat.opacity = level === "Alta" ? 0.8 : level === "Media" ? 0.6 : 0.4; }
+    if (window.__cnLampPools) window.__cnLampPools.visible = level !== "Baja";
+    if (window.__cnCarDetails) window.__cnCarDetails.forEach(function(m){ m.visible = level !== "Baja"; });
+  } catch (e){}
   return level;
 }
 window.setQuality = setQuality;
@@ -6116,7 +6506,7 @@ function buildRenderDetails(){
   if (window.__detailsBuilt) return;
   window.__detailsBuilt = true;
   if (typeof scene === "undefined" || !scene || typeof buildings === "undefined") return;
-  var puddleMat = new THREE.MeshStandardMaterial({ color: 0x0a1626, metalness: 1, roughness: 0.08, transparent: true, opacity: 0.85 });
+  var puddleMat = new THREE.MeshStandardMaterial({ color: 0x0a1626, metalness: 1, roughness: 0.06, transparent: true, opacity: 0.9 }); /* DISEÑO: charcos más espejo */
   window.__puddles = [];
   for (var i = 0; i < 24; i++){
     var px = (Math.floor(Math.random() * 11) - 5) * 50 + 25 + (Math.random() * 12 - 6);
@@ -6186,7 +6576,7 @@ openPanel = function(type){
     });
     B.appendChild(row3);
     var note = document.createElement("p");
-    note.textContent = "Render: sombras suaves (PCFSoft), reflejos falsos en suelo mojado, neón emissive y niebla. No hay trazado de rayos real: en web/móvil no va a velocidad jugable. La calidad adaptativa baja efectos por igual en todo el juego si el iPhone va justo.";
+    note.textContent = "Render: ACES 1.28, sombras suaves PCFSoft con radio, asfalto mojado reflectante, neón emissive, niebla según el momento del día y agua con movimiento. No hay trazado de rayos real: en web/móvil no va a velocidad jugable. La calidad adaptativa baja efectos por igual en todo el juego si el iPhone va justo (en Baja se apagan sombras, charcos de farola y detalles de coche).";
     B.appendChild(note);
   } catch (e){}
 };
