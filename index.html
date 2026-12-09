@@ -1524,6 +1524,7 @@ function buildWorld(){
   buildTraffic();
   buildCoins();
   buildCityLife();   /* cielo, carteles, charcos, parques, costa (solo visual) */
+  buildGreenLife();  /* vegetación y vida del mundo abierto (solo visual + NPCs/tráfico extra) */
 
   /* Jugador. */
   playerGroup = new THREE.Group();
@@ -1791,6 +1792,304 @@ function buildCityLife(){
     h.position.set(hd[0], 4, hd[1]); scene.add(h); envFX.spin.push(h);
   });
 }
+
+/* ---------- Vegetación y vida del mundo abierto (SOLO VISUAL + vida) ----------
+   Mucha vegetación de verdad: árboles con tronco y copa, palmeras en la
+   costa, hierba, arbustos, flores, jardines, un bosque en el Campo y césped
+   junto a la costa, más pájaros, mariposas, más peatones, más tráfico y un
+   mercado en la plaza y en Los Muelles.
+   Reglas: casi todo son InstancedMesh o materiales compartidos (pocas
+   llamadas de dibujo); la hierba, las flores y los arbustos NO colisionan
+   (se puede andar por encima, nadie se queda atascado); los troncos, las
+   palmeras y los puestos SÍ colisionan, pero nunca en calles, puertas ni
+   en la plaza central. Las copas de 12 árboles "héroe" se mueven con el
+   viento en animate(), y los pájaros y las mariposas vuelan de verdad. */
+function buildGreenLife(){
+  envFX.sway = []; envFX.birds = []; envFX.flies = [];
+  var GREEN = { trees: 0, palms: 0, heroTrees: 0, shrubs: 0, grassTufts: 0,
+    flowers: 0, lawns: 0, citizens: 0, traffic: 0, stalls: 0, birds: 0, butterflies: 0 };
+  var GREENS = [0x2f9a4f, 0x35a853, 0x4caf50, 0x7bc47f, 0x2a7a44, 0x66bb6a, 0x1f8a4c];
+  function instanced(geo, mat, list, colors){
+    if (!list.length) return null;
+    var im = new THREE.InstancedMesh(geo, mat, list.length), d = new THREE.Object3D();
+    var cc = new THREE.Color();
+    list.forEach(function(o, i){
+      var sc = o.s || 1;
+      d.position.set(o.x, o.y, o.z);
+      d.rotation.set(o.rx || 0, o.ry || 0, o.rz || 0);
+      d.scale.set(o.sx || sc, o.sy || sc, o.sz || sc);
+      d.updateMatrix(); im.setMatrixAt(i, d.matrix);
+      if (colors) im.setColorAt(i, cc.setHex(colors[i % colors.length]));
+    });
+    im.instanceMatrix.needsUpdate = true;
+    if (im.instanceColor) im.instanceColor.needsUpdate = true;
+    im.frustumCulled = false; scene.add(im); return im;
+  }
+  /* Fuera de la plaza central (terminales, spawn y casas) y a 7 m de cada
+     puerta de tienda/casa, para que ninguna planta tape una entrada. */
+  function clearSpot(x, z, r){
+    if (Math.abs(x) < 28 && Math.abs(z) < 28) return false;
+    var ok = true;
+    DOORS.forEach(function(D){ if (D && dist2d(x, z, D.x, D.z) < (r || 7)) ok = false; });
+    hubTerminals.forEach(function(h){ if (dist2d(x, z, h.x, h.z) < 4) ok = false; });
+    if (dist2d(x, z, 0, 14) < 6) ok = false;
+    return ok;
+  }
+  /* Las calles van por x/z = (n + 0.5) * PITCH: a menos de 8 m del centro
+     de una calle no se planta nada. */
+  function onStreet(x, z){
+    var dx = Math.abs((((x % PITCH) + PITCH) % PITCH) - PITCH / 2);
+    var dz = Math.abs((((z % PITCH) + PITCH) % PITCH) - PITCH / 2);
+    return dx < 8 || dz < 8;
+  }
+  function treeSpot(x, z){ return clearSpot(x, z, 7) && !onStreet(x, z); }
+
+  /* --- Manzanas verdes: parques (zona 3), bosque del Campo (zona 7),
+         jardines residenciales y de lujo (zonas 1 y 5). --- */
+  var parkBlocks = [], campoBlocks = [], gardenBlocks = [];
+  for (var bi = -5; bi <= 5; bi++) for (var bk = -5; bk <= 5; bk++){
+    var zn = zoneAt(bi, bk);
+    if (zn === 3) parkBlocks.push([bi, bk]);
+    else if (zn === 7) campoBlocks.push([bi, bk]);
+    else if (zn === 1 || zn === 5) gardenBlocks.push([bi, bk]);
+  }
+
+  /* --- 1. Árboles instanciados: tronco + copa, con colisión en el tronco. --- */
+  var trunks = [], crowns = [];
+  function addTree(x, z, s){
+    if (!treeSpot(x, z)) return false;
+    trunks.push({ x: x, y: 0.9 * s, z: z, s: s });
+    crowns.push({ x: x, y: (2.6 + rand(0, 0.9)) * s, z: z, s: s });
+    buildings.push({ x: x, z: z, hw: 0.45 * s, hd: 0.45 * s, h: 3 * s });
+    GREEN.trees++; return true;
+  }
+  parkBlocks.forEach(function(b){
+    var cx = b[0] * PITCH, cz = b[1] * PITCH, n;
+    for (n = 0; n < 5; n++) addTree(cx + rand(-18, 18), cz + rand(-18, 18), rand(0.9, 1.5));
+    addTree(cx + rand(-10, 10), cz + rand(-10, 10), rand(1.6, 2.0));   /* árbol grande por parque */
+  });
+  campoBlocks.forEach(function(b){   /* El Campo es bosque de verdad. */
+    var cx = b[0] * PITCH, cz = b[1] * PITCH, n;
+    for (n = 0; n < 7; n++) addTree(cx + rand(-19, 19), cz + rand(-19, 19), rand(0.9, 1.7));
+  });
+  gardenBlocks.forEach(function(b){   /* Jardines: árboles en la acera. */
+    var cx = b[0] * PITCH, cz = b[1] * PITCH;
+    addTree(cx + 16.5, cz + rand(-12, 12), rand(0.8, 1.2));
+    if (Math.random() < 0.6) addTree(cx - 16.5, cz + rand(-12, 12), rand(0.8, 1.2));
+  });
+  instanced(new THREE.CylinderGeometry(0.22, 0.32, 1.8, 6),
+    new THREE.MeshLambertMaterial({ color: 0x5a3b22 }), trunks);
+  instanced(new THREE.IcosahedronGeometry(1.5, 0),
+    new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true }), crowns, GREENS);
+
+  /* --- 2. Arbustos, hierba y flores (SIN colisión: se anda por encima). --- */
+  var shrubs = [], tufts = [];
+  parkBlocks.forEach(function(b){
+    var cx = b[0] * PITCH, cz = b[1] * PITCH, n;
+    for (n = 0; n < 7; n++) shrubs.push({ x: cx + rand(-19, 19), y: 0.6, z: cz + rand(-19, 19), s: rand(0.7, 1.3) });
+    for (n = 0; n < 26; n++) tufts.push({ x: cx + rand(-19, 19), y: 0.45, z: cz + rand(-19, 19), s: rand(0.7, 1.4), ry: rand(0, Math.PI) });
+  });
+  campoBlocks.forEach(function(b){
+    var cx = b[0] * PITCH, cz = b[1] * PITCH, n;
+    for (n = 0; n < 5; n++) shrubs.push({ x: cx + rand(-19, 19), y: 0.6, z: cz + rand(-19, 19), s: rand(0.7, 1.3) });
+    for (n = 0; n < 20; n++) tufts.push({ x: cx + rand(-19, 19), y: 0.45, z: cz + rand(-19, 19), s: rand(0.7, 1.4), ry: rand(0, Math.PI) });
+  });
+  gardenBlocks.forEach(function(b){
+    var cx = b[0] * PITCH, cz = b[1] * PITCH, n;
+    for (n = 0; n < 2; n++) shrubs.push({ x: cx + rand(-14, 14), y: 0.6, z: cz + rand(-14, 14), s: rand(0.7, 1.1) });
+  });
+  instanced(new THREE.IcosahedronGeometry(0.9, 0),
+    new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true }), shrubs,
+    [0x2a7a44, 0x35a853, 0x1f8a4c, 0x4caf50]);
+  instanced(new THREE.ConeGeometry(0.32, 0.9, 4),
+    new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true }), tufts,
+    [0x3fae5a, 0x2f9a4f, 0x66bb6a, 0x7bc47f]);
+  GREEN.shrubs = shrubs.length; GREEN.grassTufts = tufts.length;
+  /* Flores de colores sobre parques, bosque y césped de la costa. */
+  var flowerSpots = [];
+  parkBlocks.forEach(function(b){ flowerSpots.push([b[0] * PITCH, b[1] * PITCH]); });
+  campoBlocks.forEach(function(b){ flowerSpots.push([b[0] * PITCH, b[1] * PITCH]); });
+  [[-100, 262], [-50, 262], [0, 262], [50, 262]].forEach(function(c){ flowerSpots.push(c); });
+  var flN = 500, fp = new Float32Array(flN * 3), fc = new Float32Array(flN * 3);
+  var fcol = new THREE.Color();
+  for (var fi = 0; fi < flN; fi++){
+    var fs = flowerSpots[Math.floor(rand(0, flowerSpots.length))];
+    fp[fi * 3] = fs[0] + rand(-9, 9); fp[fi * 3 + 1] = 0.35; fp[fi * 3 + 2] = fs[1] + rand(-9, 9);
+    fcol.setHex([0xff2bd6, 0xfcee0a, 0x00e5ff, 0xff6b9d][fi % 4]);
+    fc[fi * 3] = fcol.r; fc[fi * 3 + 1] = fcol.g; fc[fi * 3 + 2] = fcol.b;
+  }
+  var fg = new THREE.BufferGeometry();
+  fg.setAttribute("position", new THREE.BufferAttribute(fp, 3));
+  fg.setAttribute("color", new THREE.BufferAttribute(fc, 3));
+  var flowers = new THREE.Points(fg, new THREE.PointsMaterial({ size: 0.55, vertexColors: true }));
+  flowers.frustumCulled = false; scene.add(flowers);
+  GREEN.flowers = flN;
+
+  /* --- 3. Césped junto a la costa (usa la textura park_grass del pack
+         cuando carga, igual que los planos de hierba que ya existían). --- */
+  [[-100, 262], [-50, 262], [0, 262], [50, 262]].forEach(function(lp){
+    var lawn = new THREE.Mesh(new THREE.PlaneGeometry(PITCH, PITCH),
+      new THREE.MeshLambertMaterial({ color: 0x2f7a3d }));
+    lawn.rotation.x = -Math.PI / 2; lawn.position.set(lp[0], 0.02, lp[1]);
+    lawn.receiveShadow = true; scene.add(lawn); CNGRASS.push(lawn); GREEN.lawns++;
+    if (CNSET.grass && CNSET.grass.ready){
+      lawn.material = new THREE.MeshStandardMaterial({ map: CNSET.grass.map,
+        normalMap: CNSET.grass.normalMap, roughnessMap: CNSET.grass.roughnessMap,
+        aoMap: CNSET.grass.aoMap, roughness: 0.9, metalness: 0 });
+    }
+  });
+  /* Caminos de tierra por los parques. */
+  for (var pi = 0; pi < 6; pi++){
+    var pb = parkBlocks[Math.floor(rand(0, parkBlocks.length))];
+    var path = new THREE.Mesh(new THREE.PlaneGeometry(38, 3.2),
+      new THREE.MeshLambertMaterial({ color: 0x8f8578 }));
+    path.rotation.set(-Math.PI / 2, 0, rand(0, Math.PI));
+    path.position.set(pb[0] * PITCH + rand(-4, 4), 0.03, pb[1] * PITCH + rand(-4, 4));
+    scene.add(path);
+  }
+  /* Bancos extra en los parques. */
+  var benchSpots = [];
+  parkBlocks.forEach(function(b){
+    benchSpots.push({ x: b[0] * PITCH + rand(-14, 14), y: 0.5, z: b[1] * PITCH + rand(-14, 14), ry: rand(0, Math.PI) });
+  });
+  benchSpots = benchSpots.slice(0, 10);
+  instanced(new THREE.BoxGeometry(2.2, 0.15, 0.6),
+    new THREE.MeshStandardMaterial({ color: 0x7a5a3a, roughness: 0.7 }), benchSpots);
+  instanced(new THREE.BoxGeometry(2.2, 0.7, 0.12),
+    new THREE.MeshStandardMaterial({ color: 0x7a5a3a, roughness: 0.7 }),
+    benchSpots.map(function(t){ return { x: t.x, y: 0.85, z: t.z, ry: t.ry }; }));
+
+  /* --- 4. Palmeras en la costa (tronco inclinado + 5 hojas). --- */
+  var palmTrunks = [], palmFronds = [];
+  for (var pli = 0; pli < 16; pli++){
+    var px = -190 + pli * 25 + rand(-6, 6), pz = 260 + rand(-3, 3), ps = rand(0.9, 1.3);
+    palmTrunks.push({ x: px, y: 2.6 * ps, z: pz, s: ps, rz: rand(-0.08, 0.08) });
+    for (var pf = 0; pf < 5; pf++){
+      var fa = (pf / 5) * Math.PI * 2 + rand(-0.2, 0.2);
+      palmFronds.push({ x: px + Math.cos(fa) * 1.4 * ps, y: 5.2 * ps, z: pz + Math.sin(fa) * 1.4 * ps,
+        ry: -fa, rz: 1.15, s: ps });
+    }
+    buildings.push({ x: px, z: pz, hw: 0.5, hd: 0.5, h: 5 });
+    GREEN.palms++;
+  }
+  instanced(new THREE.CylinderGeometry(0.22, 0.34, 5.2, 6),
+    new THREE.MeshLambertMaterial({ color: 0x6b4a34 }), palmTrunks);
+  instanced(new THREE.ConeGeometry(0.32, 3.4, 4),
+    new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true }), palmFronds,
+    [0x35a853, 0x4caf50, 0x2a7a44]);
+
+  /* --- 5. Árboles "héroe" que se mueven con el viento (12, individuales).
+         4 en jardineras alrededor de la plaza, 4 en los parques y 4 en el bosque. --- */
+  var heroSpots = [[22, 22], [-22, 22], [22, -22], [-22, -22],
+    [-100, 50], [-150, 100], [-100, 150], [-150, 50],
+    [0, -150], [50, -200], [-50, -150], [100, -175]];
+  var trunkMat = new THREE.MeshLambertMaterial({ color: 0x5a3b22 });
+  var crownMats = [0x2f9a4f, 0x35a853, 0x4caf50].map(function(c){
+    return new THREE.MeshLambertMaterial({ color: c, flatShading: true }); });
+  heroSpots.forEach(function(hs, hi){
+    var s = rand(1.0, 1.3), g = new THREE.Group();
+    var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.38, 2.2, 6), trunkMat);
+    trunk.position.y = 1.1 * s; g.add(trunk);
+    var c1 = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7, 0), crownMats[hi % 3]);
+    c1.position.y = 3.4 * s; g.add(c1);
+    var c2 = new THREE.Mesh(new THREE.IcosahedronGeometry(1.2, 0), crownMats[(hi + 1) % 3]);
+    c2.position.set(0.7 * s, 4.4 * s, 0.3 * s); g.add(c2);
+    g.position.set(hs[0], 0, hs[1]); g.scale.setScalar(s); scene.add(g);
+    envFX.sway.push({ m: c1, ph: rand(0, 6.28) });
+    envFX.sway.push({ m: c2, ph: rand(0, 6.28) });
+    buildings.push({ x: hs[0], z: hs[1], hw: 0.5, hd: 0.5, h: 3.5 });
+    GREEN.heroTrees++;
+    if (hi < 4){   /* jardinera redonda bajo cada árbol de la plaza */
+      var planter = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.9, 0.5, 12),
+        new THREE.MeshStandardMaterial({ color: 0x2a2f45, roughness: 0.6, metalness: 0.4 }));
+      planter.position.set(hs[0], 0.25, hs[1]); scene.add(planter);
+    }
+  });
+
+  /* --- 6. Mercado: 4 puestos en la plaza y 2 en Los Muelles.
+         Mostrador, toldo de color, postes, caja y fruta (instanciados). --- */
+  var stallSpots = [[16, 10], [-16, 10], [16, -10], [-16, -10], [-135, 104], [-112, 116]];
+  var stallCols = [0xff2bd6, 0x00e5ff, 0xfcee0a, 0x37e08b, 0xff6b00, 0xff2e63];
+  var counters = [], canopies = [], poles = [], crates = [], fruits = [];
+  stallSpots.forEach(function(sp, si){
+    counters.push({ x: sp[0], y: 0.5, z: sp[1] });
+    canopies.push({ x: sp[0], y: 2.6, z: sp[1] });
+    [[-1.6, -1], [1.6, -1], [-1.6, 1], [1.6, 1]].forEach(function(o){
+      poles.push({ x: sp[0] + o[0], y: 1.3, z: sp[1] + o[1] });
+    });
+    crates.push({ x: sp[0] - 0.8, y: 1.25, z: sp[1] });
+    for (var fr = 0; fr < 3; fr++)
+      fruits.push({ x: sp[0] - 0.8 + fr * 0.5, y: 1.35, z: sp[1] + 0.3 });
+    buildings.push({ x: sp[0], z: sp[1], hw: 1.9, hd: 1.3, h: 2.6 });
+    GREEN.stalls++;
+  });
+  instanced(new THREE.BoxGeometry(3.2, 1, 1.4),
+    new THREE.MeshStandardMaterial({ color: 0x6b4a34, roughness: 0.8 }), counters);
+  instanced(new THREE.BoxGeometry(3.6, 0.12, 2.4),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), canopies, stallCols);
+  instanced(new THREE.CylinderGeometry(0.06, 0.06, 2.6, 6),
+    new THREE.MeshStandardMaterial({ color: 0x333340, roughness: 0.5, metalness: 0.6 }), poles);
+  instanced(new THREE.BoxGeometry(0.7, 0.5, 0.7),
+    new THREE.MeshStandardMaterial({ color: 0x8a6a3a, roughness: 0.8 }), crates);
+  instanced(new THREE.SphereGeometry(0.18, 8, 6),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 }), fruits,
+    [0xff5544, 0xfcee0a, 0x37e08b]);
+
+  /* --- 7. Pájaros (6) y mariposas (8) que vuelan de verdad (se mueven en animate). --- */
+  var birdMat = new THREE.MeshBasicMaterial({ color: 0x1a1a22, side: THREE.DoubleSide });
+  for (var bi2 = 0; bi2 < 6; bi2++){
+    var bg = new THREE.Group();
+    var body = new THREE.Mesh(new THREE.ConeGeometry(0.18, 1.1, 5), birdMat);
+    body.rotation.x = Math.PI / 2; bg.add(body);
+    var wingGeo = new THREE.PlaneGeometry(1.1, 0.4);
+    var wl = new THREE.Mesh(wingGeo, birdMat); wl.position.x = -0.6; bg.add(wl);
+    var wr = new THREE.Mesh(wingGeo, birdMat); wr.position.x = 0.6; bg.add(wr);
+    scene.add(bg);
+    envFX.birds.push({ g: bg, wingL: wl, wingR: wr, r: rand(60, 150), h: rand(26, 44),
+      a: rand(0, Math.PI * 2), sp: rand(0.05, 0.1), ph: rand(0, 6.28) });
+    GREEN.birds++;
+  }
+  var flyCols = [0xff2bd6, 0xfcee0a, 0x00e5ff, 0xff6b9d];
+  for (var fi2 = 0; fi2 < 8; fi2++){
+    var fs2 = parkBlocks[Math.floor(rand(0, parkBlocks.length))];
+    var fm = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 0.25),
+      new THREE.MeshBasicMaterial({ color: flyCols[fi2 % 4], side: THREE.DoubleSide }));
+    fm.position.set(fs2[0] * PITCH + rand(-10, 10), 1.3, fs2[1] * PITCH + rand(-10, 10));
+    scene.add(fm);
+    envFX.flies.push({ m: fm, cx: fm.position.x, cz: fm.position.z, ph: rand(0, 6.28), sp: rand(0.7, 1.4) });
+    GREEN.butterflies++;
+  }
+
+  /* --- 8. Más vida: 10 peatones más y 6 coches más circulando. --- */
+  var citizenColors = [0xff9f1c, 0x7df9ff, 0xff6b9d, 0x9dff6b, 0xc9a2ff, 0x66ffcc];
+  var citizenSpots = [[30, 20], [-30, -20], [20, -32], [-20, 32], [-100, 60], [-140, 90],
+    [60, 250], [-60, 262], [110, -40], [-110, -60]];
+  citizenSpots.forEach(function(cs, ci){
+    var c = citizenColors[ci % citizenColors.length];
+    var mm = makeCharMesh(c, 0x445577);
+    mm.position.set(cs[0], 0, cs[1]); scene.add(mm);
+    npcs.push({ mesh: mm, name: CHAT_NAMES[ci % CHAT_NAMES.length], kind: "citizen",
+      x: cs[0], z: cs[1], homeX: cs[0], homeZ: cs[1], wanderT: rand(2, 5),
+      tx: cs[0], tz: cs[1], speed: rand(0.9, 1.5), roam: true, hp: 100, hurt: false });
+    GREEN.citizens++;
+  });
+  var trafficColors = [0xcc2222, 0x22cc88, 0xdddddd, 0x9933ff, 0xff8800, 0x33ccff];
+  for (var ti = 0; ti < 6; ti++){
+    var cm = makeCarMesh(trafficColors[ti % trafficColors.length], 0x00e5ff);
+    var axisV = ti % 2 === 0;
+    var lane = Math.floor(rand(-4, 5)) * PITCH + (Math.random() < 0.5 ? -3 : 3);
+    var pos = rand(-CITY, CITY);
+    cm.position.set(axisV ? lane : pos, 0, axisV ? pos : lane);
+    if (!axisV) cm.rotation.y = Math.PI / 2;
+    scene.add(cm);
+    trafficCars.push({ mesh: cm, axisV: axisV, lane: lane,
+      speed: rand(9, 15) * (Math.random() < 0.5 ? 1 : -1), parked: false });
+    GREEN.traffic++;
+  }
+
+  if (typeof window !== "undefined") window.GREENLIFE = GREEN;
+}
+
 
 function buildBuildings(){
 
@@ -5124,6 +5423,10 @@ function animate(){
         policeLightMatB.emissiveIntensity = fl ? 0.25 : 2.6;
       }
       if (CNSET.water && CNSET.water.map){ CNSET.water.map.offset.x += dt * 0.008; CNSET.water.map.offset.y += dt * 0.003; }
+      /* Vegetación y vida: copas que se mueven con el viento, pájaros y mariposas. */
+      if (envFX.sway) envFX.sway.forEach(function(s){ s.m.rotation.z = Math.sin(now * 0.0011 + s.ph) * 0.045; s.m.rotation.x = Math.cos(now * 0.0009 + s.ph) * 0.03; });
+      if (envFX.birds) envFX.birds.forEach(function(b){ b.a += dt * b.sp; b.g.position.set(Math.cos(b.a) * b.r, b.h + Math.sin(now * 0.001 + b.ph) * 2, Math.sin(b.a) * b.r); b.g.rotation.y = -b.a + Math.PI / 2; b.wingL.rotation.z = 0.25 + Math.sin(now * 0.02 + b.ph) * 0.55; b.wingR.rotation.z = -0.25 - Math.sin(now * 0.02 + b.ph) * 0.55; });
+      if (envFX.flies) envFX.flies.forEach(function(f){ f.m.position.set(f.cx + Math.sin(now * 0.001 * f.sp + f.ph) * 5, 1.3 + Math.sin(now * 0.002 + f.ph) * 0.7, f.cz + Math.cos(now * 0.0008 * f.sp + f.ph) * 5); f.m.rotation.y = now * 0.001 + f.ph; });
     }
     updateHud(now);
   }
