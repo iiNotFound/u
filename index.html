@@ -320,6 +320,139 @@ button{font-family:inherit;color:#fff}
 #adminState{font-size:13px;line-height:1.6;background:rgba(0,240,255,.07);border:1px solid rgba(0,240,255,.35);
   border-radius:8px;padding:8px;white-space:pre-line}
 
+/* ================================================================
+   ROMAN-UI-2026-12-09 · Rediseño visual completo (solo aspecto)
+   Destiny 2 + Apex + Cyberpunk 2077: neón, cristal oscuro, azul
+   eléctrico, texto blanco legible. NO cambia posiciones de botones,
+   IDs ni lógica: solo colores, bordes, brillos y tipografía.
+   ================================================================ */
+:root{--glass:rgba(10,16,34,.82);--glass2:rgba(16,22,48,.88);--neon:#00e5ff;--neon2:#ff2bd6}
+html,body{background:#05030f}
+.overlay{background:
+  radial-gradient(900px 420px at 85% -5%,rgba(255,43,214,.20),transparent 60%),
+  radial-gradient(800px 420px at 8% 0%,rgba(0,229,255,.18),transparent 60%),
+  radial-gradient(700px 500px at 50% 115%,rgba(252,238,10,.10),transparent 60%),
+  linear-gradient(160deg,#070512 0%,#120e33 55%,#1d0b31 100%)}
+.overlay h1{font-size:clamp(36px,9vw,58px);letter-spacing:3px;line-height:1.02;margin:10px 0 4px;
+  background:linear-gradient(92deg,#fcee0a 5%,#00e5ff 45%,#ff2bd6 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(0,229,255,.45)) drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+.overlay h1 span{color:#00e5ff;-webkit-text-fill-color:#00e5ff}
+.overlay h2{margin:18px 0 8px;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:#7df9ff;
+  border-bottom:1px solid rgba(0,229,255,.35);padding-bottom:6px}
+.overlay p{color:#e8ecff}
+.overlay input[type=text]{border-radius:14px;border:2px solid rgba(0,229,255,.7);
+  background:rgba(8,12,28,.92);box-shadow:inset 0 2px 10px rgba(0,0,0,.5),0 0 0 3px rgba(0,229,255,.08)}
+.overlay input[type=text]:focus{outline:none;border-color:#fcee0a;box-shadow:0 0 16px rgba(252,238,10,.35)}
+#romanBanner{border:2px solid rgba(252,238,10,.8)!important;border-radius:14px!important;
+  background:linear-gradient(90deg,rgba(252,238,10,.18),rgba(0,229,255,.12))!important;
+  box-shadow:0 0 22px rgba(252,238,10,.25);letter-spacing:.6px;text-transform:uppercase;font-size:13px}
+#saveSummary{border-radius:14px;background:rgba(0,229,255,.12);box-shadow:0 0 18px rgba(0,229,255,.15)}
+#saveWarn{border-radius:12px}
+/* Botones principales: grandes, redondeados, con brillo neón */
+.btn{border-radius:14px;padding:14px 18px;font-size:16px;letter-spacing:.4px;
+  background:linear-gradient(180deg,#ffe94a,#f5c400);color:#0a0820;
+  box-shadow:0 6px 22px rgba(252,238,10,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(16,22,48,.88);color:#fff;border:1px solid rgba(0,229,255,.55);
+  box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.btn.pink{background:linear-gradient(180deg,#ff5aa8,#e0107a);color:#fff;
+  box-shadow:0 6px 22px rgba(255,43,214,.4)}
+.btn:disabled{opacity:.45}
+/* Tarjetas: cristal oscuro, barra neón por facción, avatar con color del héroe */
+.grid{gap:12px}
+.card{--fac:#00e5ff;position:relative;overflow:hidden;border-radius:18px;padding:16px;
+  background:linear-gradient(165deg,rgba(24,30,64,.95),rgba(10,12,30,.95));
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,var(--fac),transparent)}
+.card.sel{border-color:#fcee0a;box-shadow:0 0 0 2px rgba(252,238,10,.8),0 0 26px rgba(252,238,10,.35)}
+.card.fac-guardianes{--fac:#00e5ff}
+.card.fac-mercenarios{--fac:#ffb300}
+.card.fac-criminales{--fac:#ff2bd6}
+.card .big{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:34px;border:2px solid var(--fac);box-shadow:0 0 18px var(--fac);background:radial-gradient(circle at 35% 30%,var(--fac),#0b0d1a 78%)}
+.card h3{font-size:17px;letter-spacing:.4px}
+.card p{color:#dfe6ff}
+.heroUnlock{display:inline-block;margin:6px 0 2px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:900;
+  letter-spacing:1px;color:#06281a;background:linear-gradient(90deg,#37e08b,#7dffb0);
+  box-shadow:0 0 12px rgba(55,224,139,.5)}
+#heroGrid>h3{grid-column:1/-1;margin:16px 0 2px!important;padding:9px 12px;border-radius:12px;font-size:15px;
+  letter-spacing:2px;text-transform:uppercase;color:#fff!important;
+  background:linear-gradient(90deg,rgba(0,229,255,.28),rgba(0,229,255,.05));border:1px solid rgba(0,229,255,.4)}
+#heroGrid>h3.fac-head-mercenarios{background:linear-gradient(90deg,rgba(255,179,0,.28),rgba(255,179,0,.05));border-color:rgba(255,179,0,.45)}
+#heroGrid>h3.fac-head-criminales{background:linear-gradient(90deg,rgba(255,43,214,.28),rgba(255,43,214,.05));border-color:rgba(255,43,214,.45)}
+.chip{border-radius:999px;padding:3px 9px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);font-weight:700}
+.kbd{border-radius:7px;border:1px solid rgba(0,229,255,.4);background:rgba(0,229,255,.12)}
+/* HUD: cristal con brillo cian, barras con resplandor */
+#hud{border-radius:16px;background:linear-gradient(165deg,rgba(10,16,34,.88),rgba(8,10,26,.82));
+  border:1px solid rgba(0,229,255,.55);box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 18px rgba(0,229,255,.18);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#heroName{font-size:17px}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+#hpFill{box-shadow:0 0 8px rgba(46,230,107,.8)}
+#shFill{box-shadow:0 0 8px rgba(0,229,255,.8)}
+#xpFill{box-shadow:0 0 8px rgba(252,238,10,.8)}
+#coins{font-size:16px;text-shadow:0 0 10px rgba(252,238,10,.6)}
+#topRight button{border-radius:14px;background:var(--glass);border:1px solid rgba(0,229,255,.5);
+  box-shadow:0 4px 16px rgba(0,0,0,.5)}
+#minimap{border:3px solid rgba(0,229,255,.7);box-shadow:0 0 0 4px rgba(0,229,255,.15),0 8px 24px rgba(0,0,0,.6)}
+#minimapTag{color:#7df9ff;letter-spacing:2px}
+#weaponPanel{border-radius:16px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 8px 26px rgba(0,0,0,.55)}
+#ammo{text-shadow:0 0 12px rgba(0,229,255,.7)}
+#missionBox{border-radius:14px;background:var(--glass);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#missionTitle{letter-spacing:1px}
+.toastMsg{border-radius:12px;background:rgba(10,16,34,.94);box-shadow:0 8px 22px rgba(0,0,0,.55)}
+#dialogBox{border-radius:16px;background:var(--glass2);box-shadow:0 10px 28px rgba(0,0,0,.6)}
+#crosshair{color:#7df9ff;text-shadow:0 0 12px rgba(0,229,255,.9),0 0 6px #000}
+/* Botones táctiles: cristal neón, sin cambiar posiciones ni tamaños */
+.tbtn{border-radius:18px;background:linear-gradient(165deg,rgba(28,34,64,.92),rgba(14,16,36,.92));
+  border:1px solid rgba(0,229,255,.45);box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.tbtn:active{background:rgba(0,229,255,.45)}
+#btnFire{background:linear-gradient(165deg,#ff5aa8,#c40e6e);border-color:rgba(255,120,200,.8);
+  box-shadow:0 0 20px rgba(255,43,214,.5)}
+#btnAbility{background:linear-gradient(165deg,#4deaff,#0090a8);color:#04222a;
+  box-shadow:0 0 18px rgba(0,229,255,.5)}
+#btnUlt{background:linear-gradient(165deg,#c07dff,#7a2fd6);box-shadow:0 0 18px rgba(180,92,255,.55)}
+#btnUlt.ready{box-shadow:0 0 22px #b45cff}
+#btnInteract{background:linear-gradient(180deg,#ffe94a,#f5c400);box-shadow:0 0 20px rgba(252,238,10,.45)}
+#stick{border:2px solid rgba(0,229,255,.55);background:rgba(10,16,34,.35);
+  box-shadow:0 0 22px rgba(0,229,255,.25),inset 0 0 22px rgba(0,0,0,.35)}
+#stickKnob{background:radial-gradient(circle at 35% 30%,#ff7ad4,#c40e6e);box-shadow:0 0 16px rgba(255,43,214,.7)}
+/* Paneles: pestañas y filas con el mismo cristal */
+#panel{background:linear-gradient(165deg,rgba(7,5,18,.98),rgba(14,10,36,.98))}
+#panelTabs button{border-radius:999px;border:1px solid rgba(0,229,255,.35);background:rgba(22,28,58,.9)}
+#panelTabs button.on{background:linear-gradient(180deg,#ffe94a,#f5c400);box-shadow:0 0 16px rgba(252,238,10,.4)}
+#panelClose{border-radius:14px;border:1px solid rgba(0,229,255,.45);background:var(--glass2)}
+.itemRow{border-radius:14px;background:linear-gradient(165deg,rgba(24,30,64,.95),rgba(12,14,32,.95))}
+.sg{border-radius:12px;background:rgba(20,26,56,.9)}
+/* Admin: visible, tocable, sin tapar nada (sigue en su sitio, en flujo) */
+#btnAdminDot{width:40px;height:40px;font-size:17px;border:2px solid rgba(0,229,255,.8);
+  background:rgba(0,229,255,.16);color:#fff;box-shadow:0 0 14px rgba(0,229,255,.45)}
+#btnAdminInGame{width:48px;height:48px;border:2px solid #ff2bd6;background:rgba(24,8,38,.92);
+  box-shadow:0 0 16px rgba(255,43,214,.5);top:calc(210px + var(--sat,0px))} /* ROMAN-UI: bajado 12 px para no rozar el minimapa (termina ~198 px) */
+@media (max-height:500px) and (orientation:landscape){
+  #btnAdminInGame{top:calc(150px + var(--sat));right:calc(170px + var(--sar))} /* en horizontal mantiene su hueco libre original */
+}
+#adminBox{border:2px solid rgba(255,43,214,.8);box-shadow:0 0 30px rgba(255,43,214,.3)}
+#adminBox h2{background:linear-gradient(90deg,#ff7ad4,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#adminBox .btn{background:rgba(16,22,48,.92);color:#fff;border:1px solid rgba(0,229,255,.5);box-shadow:none}
+#adminBox .btn.danger{border-color:#ff4466}
+#adminBox .btn.togOn{border-color:#37e08b}
+#adminState{border-radius:12px}
+@media (max-width:480px){
+  .overlay h1{letter-spacing:2px}
+  .card{padding:14px}
+  .card .big{width:56px;height:56px;font-size:30px}
+  .btn{font-size:15px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .overlay h1{font-size:34px}
+  .card .big{width:52px;height:52px;font-size:28px}
+}
+
 </style>
 </head>
 <body>
@@ -4575,15 +4708,19 @@ function renderHeroGrid(){
   var g = el("heroGrid"); g.innerHTML = "";
   FACTIONS.forEach(function(fac){
     var h3 = document.createElement("h3");
+    h3.className = "fac-head-" + (fac === "Guardianes" ? "guardianes" : fac === "Mercenarios" ? "mercenarios" : "criminales");
     h3.textContent = fac === "Guardianes" ? "🛡 Guardianes" : fac === "Mercenarios" ? "🎖 Mercenarios" : "👑 Criminales";
     h3.style.cssText = "grid-column:1/-1;margin:14px 0 4px;color:var(--cyan)";
     g.appendChild(h3);
     HEROES.filter(function(h){ return h.faction === fac; }).forEach(function(h){
       var un = true; /* ROMAN: los 12 elegibles desde el inicio, sin nivel ni monedas */
       var card = document.createElement("div");
-      card.className = "card" + (P.heroId === h.id && un ? " sel" : "") + (un ? "" : " locked");
+      var facCls = h.faction === "Guardianes" ? "guardianes" : h.faction === "Mercenarios" ? "mercenarios" : "criminales";
+      var hexCol = "#" + h.color.toString(16).padStart(6, "0");
+      card.className = "card fac-" + facCls + (P.heroId === h.id && un ? " sel" : "") + (un ? "" : " locked");
+      card.style.setProperty("--fac", hexCol);
       var w = weaponDef(h.weapon);
-      card.innerHTML = "<div class='big'>" + h.icon + "</div><h3>" + h.name + " · " + h.role + "</h3><p>" + h.desc + "</p>" +
+      card.innerHTML = "<div class='big'>" + h.icon + "</div><span class='heroUnlock'>✓ DESBLOQUEADO</span><h3>" + h.name + " · " + h.role + "</h3><p>" + h.desc + "</p>" +
         "<span class='chip'>" + h.faction + "</span><span class='chip rar-" + h.rarity + "'>" + RARITY[h.rarity].label + "</span>" +
         "<span class='chip'>❤ " + h.hp + "</span><span class='chip'>🛡 " + h.shield + "</span>" +
         "<span class='chip'>" + h.ability + " (" + h.cd + " s)</span>" +
