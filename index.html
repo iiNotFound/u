@@ -6902,6 +6902,77 @@ function cloudDownload(){
     });
 }
 
+
+/* ---------- Login Google en iOS / PWA: redirect, no popup ----------
+   En iPhone, en Safari móvil y en la app añadida a pantalla de inicio
+   (PWA), el popup de Google se bloquea o se pierde al volver al juego.
+   Firebase recomienda signInWithRedirect en móvil. En PC se sigue
+   usando el popup, que ahí sí funciona. */
+function cloudShouldUseRedirect(){
+  try {
+    var ua = navigator.userAgent || "";
+    var standalone = (window.navigator && window.navigator.standalone === true) ||
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    var ios = /iPhone|iPad|iPod/i.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    return !!(ios || standalone || mobile);
+  } catch (e){ return false; }
+}
+function cloudShowEmailBox(){
+  var box = cloudEl("cloudEmailBox");
+  if (box) box.style.display = "block";
+  var mailEl = cloudEl("cloudEmail");
+  if (mailEl) mailEl.focus();
+}
+function cloudGoogleErrorText(err){
+  var code = (err && err.code) || "";
+  if (code === "auth/popup-closed-by-user")
+    return "☁️ Se cerró la ventana de Google. Vuelve a intentarlo si quieres entrar.";
+  if (code === "auth/network-request-failed")
+    return "⚠️ Sin conexión: no se pudo entrar con Google. Juega en local.";
+  if (code === "auth/cancelled-popup-request" || code === "auth/popup-blocked")
+    return "⚠️ Google bloqueó la ventana. En el iPhone entra con Google usando redirección, o prueba con email abajo.";
+  if (code === "auth/unauthorized-domain")
+    return "⚠️ Google no deja entrar desde este enlace: falta autorizar iinotfound.github.io en Firebase (Auth > Ajustes > Dominios autorizados). Mientras, prueba con email abajo.";
+  if (code === "auth/operation-not-supported-in-this-environment" || code === "auth/operation-not-allowed")
+    return "⚠️ Google no se puede usar así en este navegador o app. Prueba con email abajo, o abre el juego en Safari (no desde pantalla de inicio).";
+  if (code === "auth/account-exists-with-different-credential")
+    return "✉️ Ese email ya tiene cuenta con otro método: entra con email abajo.";
+  if (code === "auth/web-storage-unsupported")
+    return "⚠️ Este navegador no deja guardar la sesión de Google. Prueba en Safari, o entra con email abajo.";
+  return "⚠️ No se pudo entrar con Google. Prueba con email abajo, o abre el juego en Safari.";
+}
+function cloudSetAuthPersistence(){
+  try {
+    var auth = window.firebase.auth();
+    if (auth && auth.setPersistence && window.firebase.auth.Auth &&
+        window.firebase.auth.Auth.Persistence && window.firebase.auth.Auth.Persistence.LOCAL){
+      return auth.setPersistence(window.firebase.auth.Auth.Persistence.LOCAL);
+    }
+  } catch (e){}
+  return Promise.resolve();
+}
+/* Al volver de Google (redirect), Firebase devuelve el usuario aquí.
+   Sin esta llamada, el login por redirect nunca entraba en el juego. */
+var cloudRedirectFailed = false;
+function cloudHandleRedirectResult(){
+  if (!window.firebase || !window.firebase.auth) return Promise.resolve(null);
+  cloudSetStatus("☁️ Volviendo de Google…");
+  return window.firebase.auth().getRedirectResult().then(function(res){
+    if (res && res.user){
+      cloudHandleAuth(res.user);
+      return res.user;
+    }
+    return null;
+  }).catch(function(err){
+    cloudRedirectFailed = true;
+    cloudSetStatus(cloudGoogleErrorText(err));
+    cloudShowEmailBox();
+    return null;
+  });
+}
+
 /* ---------- Entrada: Google, Apple, email ---------- */
 function cloudHandleAuth(user){
   if (!user) return;
@@ -6938,20 +7009,23 @@ function cloudLoginGoogle(){
   cloudSetStatus("☁️ Conectando con Google…");
   cloudEnsureFirebase().then(function(){
     cloudStartAuthListener();
-    return window.firebase.auth().signInWithPopup(new window.firebase.auth.GoogleAuthProvider());
+    return cloudSetAuthPersistence();
+  }).then(function(){
+    var provider = new window.firebase.auth.GoogleAuthProvider();
+    try { provider.setCustomParameters({ prompt: "select_account" }); } catch (e){}
+    if (cloudShouldUseRedirect()){
+      /* iOS / Safari móvil / PWA: redirect, no popup (el popup se bloquea).
+         La página sale a Google y vuelve; al cargar, cloudHandleRedirectResult
+         entra con el usuario sin volver a pulsar. */
+      cloudSetStatus("☁️ Abriendo Google… al volver entrarás solo.");
+      return window.firebase.auth().signInWithRedirect(provider);
+    }
+    return window.firebase.auth().signInWithPopup(provider);
   }).then(function(res){
     if (res && res.user) cloudHandleAuth(res.user);
   }).catch(function(err){
-    var code = (err && err.code) || "";
-    if (code === "auth/popup-closed-by-user"){
-      cloudSetStatus("☁️ Se cerró la ventana de Google. Vuelve a intentarlo si quieres entrar.");
-    } else if (code === "auth/network-request-failed"){
-      cloudSetStatus("⚠️ Sin conexión: no se pudo entrar con Google. Juega en local.");
-    } else if (code === "auth/cancelled-popup-request" || code === "auth/popup-blocked"){
-      cloudSetStatus("⚠️ El navegador bloqueó la ventana de Google. Permite las ventanas emergentes y vuelve a intentarlo.");
-    } else {
-      cloudSetStatus("⚠️ No se pudo entrar con Google. Juega en local, tu progreso se guarda en este móvil.");
-    }
+    cloudSetStatus(cloudGoogleErrorText(err));
+    cloudShowEmailBox();
   });
 }
 function cloudLoginApple(){
@@ -6962,14 +7036,20 @@ function cloudLoginApple(){
   cloudSetStatus("🍎 Conectando con Apple…");
   cloudEnsureFirebase().then(function(){
     cloudStartAuthListener();
-    return window.firebase.auth().signInWithPopup(new window.firebase.auth.OAuthProvider("apple.com"));
+    return cloudSetAuthPersistence().then(function(){
+      if (cloudShouldUseRedirect()){
+        return window.firebase.auth().signInWithRedirect(new window.firebase.auth.OAuthProvider("apple.com"));
+      }
+      return window.firebase.auth().signInWithPopup(new window.firebase.auth.OAuthProvider("apple.com"));
+    });
   }).then(function(res){
     if (res && res.user) cloudHandleAuth(res.user);
   }).catch(function(){
     /* Apple exige en Firebase un proveedor Apple configurado con Services ID,
        y eso necesita una cuenta de desarrollador de Apple de pago (99 USD/año).
        Sin eso, Apple siempre dará error: usa Google o email. */
-    cloudSetStatus("⚠️ Apple no está configurado: entrar con Apple necesita una cuenta de desarrollador de Apple de pago (99 USD/año) y un Services ID en Firebase. Prueba con Google o con email.");
+    cloudSetStatus("⚠️ Apple no está configurado: entrar con Apple necesita una cuenta de desarrollador de Apple de pago (99 USD/año) y un Services ID en Firebase. Prueba con Google o con email abajo.");
+    cloudShowEmailBox();
   });
 }
 function cloudEmailValid(mail){
@@ -7074,17 +7154,26 @@ function cloudInit(){
     cloudUpdateButtons();
     return;
   }
-  /* Con claves: si había sesión guardada, intentar restaurarla.
-     Si no había sesión, no se carga el SDK hasta que se pulse un login. */
+  /* Con claves: cargar el SDK al arrancar (sin bloquear JUGAR) para
+     poder recoger el resultado de un login por redirect de Google:
+     sin getRedirectResult, volver de Google nunca entraba.
+     Si no hay redirect pendiente, solo restaura la sesión guardada. */
   var sess = cloudReadLocalSession();
   if (!sess || !sess.uid){
-    cloudSetStatus("☁️ Nube lista: entra con tu cuenta para guardar en la nube. Sin cuenta, juegas en local.");
-    cloudUpdateButtons();
-    return;
+    cloudSetStatus("☁️ Comprobando si vuelves de Google…");
+  } else {
+    cloudSetStatus("☁️ Restaurando tu sesión de nube…");
   }
-  cloudSetStatus("☁️ Restaurando tu sesión de nube…");
   cloudEnsureFirebase().then(function(){
     cloudStartAuthListener();
+    return cloudHandleRedirectResult();
+  }).then(function(redirectUser){
+    if (redirectUser) return;
+    if (cloudRedirectFailed) return; /* no tapar el mensaje de error del redirect */
+    if (!sess || !sess.uid){
+      cloudSetStatus("☁️ Nube lista: entra con tu cuenta para guardar en la nube. Sin cuenta, juegas en local.");
+      cloudUpdateButtons();
+    }
   }).catch(function(){
     /* Sin SDK o sin sesión válida: se juega en local, sin bloquear nada. */
     cloudSetStatus("☁️ No se pudo restaurar la sesión de nube: juega en local, tu progreso se guarda en este móvil");
