@@ -1,3 +1,4 @@
+<!-- VERSIÓN PÚBLICA · Ciudad Neón · Sin admin, héroes por nivel/NeoCoins · Basada en la copia con login iOS arreglado (MD5 e979673cf2247e7395e5d0a4fd8e7e1e) -->
 <!doctype html>
 <html lang="es">
 <head>
@@ -148,7 +149,6 @@ button{font-family:inherit;color:#fff}
   #secRow{bottom:calc(14px + var(--sab));top:auto;left:auto;right:calc(226px + var(--sar));transform:none;flex-direction:column}
   #secRow .tbtn{width:44px;height:44px;font-size:18px}
   #btnInteract{height:48px;bottom:calc(10px + var(--sab))}
-  #btnAdminInGame{bottom:auto;top:calc(150px + var(--sat));left:auto;right:calc(170px + var(--sar))}
   #dialogBox{bottom:calc(96px + var(--sab));max-width:min(420px,60vw)}
   #missionBox{top:calc(64px + var(--sat));max-width:min(420px,52vw)}
   #chat{left:calc(240px + var(--sal));bottom:calc(180px + var(--sab));width:min(260px,40vw)}
@@ -213,7 +213,7 @@ button{font-family:inherit;color:#fff}
 #btnUlt{right:calc(112px + var(--sar));bottom:calc(204px + var(--sab));width:64px;height:64px;font-size:11px;
   background:rgba(180,92,255,.9);color:#fff}
 #btnUlt.ready{box-shadow:0 0 14px #b45cff}
-#btnInteract{left:50%;transform:translateX(-50%);bottom:calc(272px + var(--sab));min-width:110px;height:64px; /* ROMAN HUD: subido para no tapar Apuntar ni ULT; aparece solo al interactuar */
+#btnInteract{left:50%;transform:translateX(-50%);bottom:calc(272px + var(--sab));min-width:110px;height:64px; /* HUD: subido para no tapar Apuntar ni ULT; aparece solo al interactuar */
   font-size:15px;background:rgba(252,238,10,.92);color:#0a0820;display:none}
 #btnInteract.on{display:block}
 #btnCar{right:calc(204px + var(--sar));bottom:calc(36px + var(--sab));width:56px;height:56px;font-size:24px}
@@ -221,7 +221,7 @@ button{font-family:inherit;color:#fff}
 #btnReload{right:calc(20px + var(--sar));bottom:calc(204px + var(--sab));width:56px;height:56px;font-size:22px}
 #sprayBtn{left:calc(24px + var(--sal));bottom:calc(176px + var(--sab));width:56px;height:56px;font-size:24px}
 #skateBtn{left:calc(92px + var(--sal));bottom:calc(176px + var(--sab));width:56px;height:56px;font-size:24px}
-/* ROMAN HUD: fila secundaria (slide / guardar arma / ping) en columna vertical
+/* HUD: fila secundaria (slide / guardar arma / ping) en columna vertical
    a la izquierda, encima de grafiti/skate. Antes estaba centrada abajo y
    tapaba el botón PODER. */
 #secRow{position:fixed;left:calc(24px + var(--sal));transform:none;bottom:calc(248px + var(--sab));z-index:6;
@@ -305,36 +305,9 @@ button{font-family:inherit;color:#fff}
 #noWebgl.on{display:flex}
 .kbd{background:#22264a;border-radius:5px;padding:1px 7px;font-weight:700;font-size:12px}
 
-/* ---------- ADMIN (solo para Roman) ---------- */
-/* Punto admin: 36 px (antes 22 px) para tocarlo bien con el dedo en el iPhone,
-   gris discreto, sin color llamativo: se ve un poco más, pero no destaca. */
-#btnAdminDot{width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.45);
-  background:rgba(255,255,255,.14);color:rgba(255,255,255,.75);font-size:16px;line-height:1;cursor:pointer;
-  box-shadow:0 0 0 4px rgba(255,255,255,.05)}
-#btnAdminInGame{position:fixed;right:calc(10px + var(--sar,0px));top:calc(180px + var(--sat,0px));z-index:7;
-  width:44px;height:44px;border-radius:12px;border:1px solid #ff2bd6;background:rgba(20,8,32,.9);color:#fff;
-  font-size:20px;cursor:pointer;display:none}
-#adminBadge{margin-top:4px;padding:3px 6px;border:1px solid #ff2bd6;border-radius:6px;background:rgba(255,43,214,.18);
-  color:#ffd7f5;font-size:11px;font-weight:800;letter-spacing:1px}
-#adminOverlay{position:fixed;inset:0;z-index:70;background:rgba(5,3,15,.92);color:#fff;display:none;
-  align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px}
-#adminOverlay.on{display:flex}
-#adminBox{width:min(560px,100%);background:#0d0a24;border:1px solid #ff2bd6;border-radius:14px;padding:16px}
-#adminBox h2{margin:0 0 4px;font-size:20px;letter-spacing:1px}
-#adminBox h3{margin:14px 0 6px;font-size:14px;color:#00f0ff;letter-spacing:1px}
-#adminBox p{font-size:13px;line-height:1.5;opacity:.9}
-#adminBox .admGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#adminBox .btn{width:100%;text-align:left;font-size:13px;padding:10px}
-#adminBox .btn.danger{border-color:#ff4466;color:#ffb3c0}
-#adminBox .btn.togOn{border-color:#37e08b;color:#b8ffd9}
-#adminBox input[type=password],#adminBox input[type=text]{width:100%;padding:10px;border-radius:8px;
-  border:1px solid #444;background:#161133;color:#fff;font-size:16px;box-sizing:border-box}
-#adminWarn{font-size:12px;background:rgba(255,68,102,.14);border:1px solid #ff4466;border-radius:8px;padding:8px;margin:8px 0}
-#adminState{font-size:13px;line-height:1.6;background:rgba(0,240,255,.07);border:1px solid rgba(0,240,255,.35);
-  border-radius:8px;padding:8px;white-space:pre-line}
 
 /* ================================================================
-   ROMAN-UI-2026-12-09 · Rediseño visual completo (solo aspecto)
+   REDISEÑO VISUAL 2026-12-09 · (solo aspecto)
    Destiny 2 + Apex + Cyberpunk 2077: neón, cristal oscuro, azul
    eléctrico, texto blanco legible. NO cambia posiciones de botones,
    IDs ni lógica: solo colores, bordes, brillos y tipografía.
@@ -357,9 +330,6 @@ html,body{background:#05030f}
 .overlay input[type=text]{border-radius:14px;border:2px solid rgba(0,229,255,.7);
   background:rgba(8,12,28,.92);box-shadow:inset 0 2px 10px rgba(0,0,0,.5),0 0 0 3px rgba(0,229,255,.08)}
 .overlay input[type=text]:focus{outline:none;border-color:#fcee0a;box-shadow:0 0 16px rgba(252,238,10,.35)}
-#romanBanner{border:2px solid rgba(252,238,10,.8)!important;border-radius:14px!important;
-  background:linear-gradient(90deg,rgba(252,238,10,.18),rgba(0,229,255,.12))!important;
-  box-shadow:0 0 22px rgba(252,238,10,.25);letter-spacing:.6px;text-transform:uppercase;font-size:13px}
 #saveSummary{border-radius:14px;background:rgba(0,229,255,.12);box-shadow:0 0 18px rgba(0,229,255,.15)}
 #saveWarn{border-radius:12px}
 /* Botones principales: grandes, redondeados, con brillo neón */
@@ -441,20 +411,6 @@ html,body{background:#05030f}
 #panelClose{border-radius:14px;border:1px solid rgba(0,229,255,.45);background:var(--glass2)}
 .itemRow{border-radius:14px;background:linear-gradient(165deg,rgba(24,30,64,.95),rgba(12,14,32,.95))}
 .sg{border-radius:12px;background:rgba(20,26,56,.9)}
-/* Admin: visible, tocable, sin tapar nada (sigue en su sitio, en flujo) */
-#btnAdminDot{width:40px;height:40px;font-size:17px;border:2px solid rgba(0,229,255,.8);
-  background:rgba(0,229,255,.16);color:#fff;box-shadow:0 0 14px rgba(0,229,255,.45)}
-#btnAdminInGame{width:48px;height:48px;border:2px solid #ff2bd6;background:rgba(24,8,38,.92);
-  box-shadow:0 0 16px rgba(255,43,214,.5);top:calc(210px + var(--sat,0px))} /* ROMAN-UI: bajado 12 px para no rozar el minimapa (termina ~198 px) */
-@media (max-height:500px) and (orientation:landscape){
-  #btnAdminInGame{top:calc(150px + var(--sat));right:calc(170px + var(--sar))} /* en horizontal mantiene su hueco libre original */
-}
-#adminBox{border:2px solid rgba(255,43,214,.8);box-shadow:0 0 30px rgba(255,43,214,.3)}
-#adminBox h2{background:linear-gradient(90deg,#ff7ad4,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-#adminBox .btn{background:rgba(16,22,48,.92);color:#fff;border:1px solid rgba(0,229,255,.5);box-shadow:none}
-#adminBox .btn.danger{border-color:#ff4466}
-#adminBox .btn.togOn{border-color:#37e08b}
-#adminState{border-radius:12px}
 @media (max-width:480px){
   .overlay h1{letter-spacing:2px}
   .card{padding:14px}
@@ -527,8 +483,6 @@ html,body{background:#05030f}
 #btnFire{box-shadow:0 0 22px rgba(255,43,214,.55)}
 #btnAbility{box-shadow:0 0 18px rgba(0,229,255,.55)}
 #btnUlt{box-shadow:0 0 18px rgba(180,92,255,.55)}
-#adminBox{border-radius:18px}
-#adminBox .btn{min-height:44px}
 #saveSummary{font-size:14px}
 @media (max-width:480px){
   .overlay h1{font-size:clamp(30px,10vw,40px)}
@@ -551,7 +505,7 @@ html,body{background:#05030f}
 
 <!-- HUD: vida, escudo, XP, dinero, nivel/fama/rango, estrellas, hora y distrito -->
 <div id="hud">
-  <div id="heroName">ROMÁN · VEX</div>
+  <div id="heroName">JUGADOR · VEX</div>
   <div id="heroMeta">Nv. 1 · Novato · Fama 0</div>
   <div class="bar"><div class="fill" id="hpFill"></div></div>
   <div class="barTxt"><span>❤ Vida</span><span id="hpTxt">100 / 100</span></div>
@@ -569,7 +523,6 @@ html,body{background:#05030f}
   <div id="speedLine"></div>
   <div id="fps"></div>
   <div id="saveInfoHud" style="font-size:11px;opacity:.8;margin-top:2px">💾 Autoguardado cada 10 s</div>
-  <div id="adminBadge" style="display:none">🛡 ADMIN · MODO PRUEBAS</div>
 </div>
 
 <!-- Botones superiores siempre visibles: pausa, menú, mochila, teléfono -->
@@ -579,7 +532,6 @@ html,body{background:#05030f}
   <button id="btnBag" aria-label="Mochila">🎒</button>
   <button id="btnPhone" aria-label="Teléfono">📱</button>
 </div>
-<button id="btnAdminInGame" title="Admin" aria-label="Admin">🛡</button>
 
 <!-- Minimapa de TODA la ciudad (visible también en móvil) -->
 <div id="minimapWrap"><canvas id="minimap" width="132" height="132"></canvas><div id="minimapTag">CIUDAD NEÓN</div></div>
@@ -634,69 +586,6 @@ html,body{background:#05030f}
 </div>
 
 
-<!-- Menú ADMIN: oculto, solo para Roman. No aparece en el menú normal.
-     Se abre con el punto discreto de la pantalla inicial + PIN. -->
-<div id="adminOverlay">
-  <div id="adminBox">
-    <h2>🛡 ADMIN · SÚPER USUARIO</h2>
-    <p>Solo para Roman. Todo lo que hagas aquí cambia tu partida actual de verdad.</p>
-    <div id="adminWarn">⚠️ <b>Copia de pruebas, NO para publicar:</b> el PIN por defecto es <b>1234</b>. Cámbialo abajo en «Cambiar PIN» antes de enseñarle esta copia a nadie. Con el PIN por defecto, cualquiera que abra esta copia puede hacer trampas en tu partida.</div>
-    <div id="adminPinGate">
-      <h3>Introduce el PIN</h3><p style="font-size:13px;opacity:.85">No hay usuario admin: solo el PIN. PIN por defecto: 1234.</p>
-      <input type="password" id="admPinInput" inputmode="numeric" maxlength="4" placeholder="PIN de 4 cifras" autocomplete="off" />
-      <div style="height:8px"></div>
-      <button class="btn block" id="admPinGo">🔓 Entrar al menú admin</button>
-      <p id="admPinError" style="color:#ff8aa0;display:none">PIN incorrecto. Prueba otra vez.</p>
-    </div>
-    <div id="adminMenu" style="display:none">
-      <h3>Estado de la partida</h3>
-      <div id="adminState">—</div>
-      <h3>👥 Héroes</h3>
-      <div class="admGrid"><button class="btn" id="admUnlockHeroes">🔓 Desbloquear los 12 héroes</button></div>
-      <h3>💰 Monedas y progreso</h3>
-      <div class="admGrid">
-        <button class="btn" id="admCoins1000">◈ +1.000 monedas</button>
-        <button class="btn" id="admCoins10000">◈ +10.000 monedas</button>
-        <button class="btn" id="admXp1000">⭐ +1.000 XP</button>
-        <button class="btn" id="admLevelUp">⬆️ Subir 1 nivel</button>
-        <button class="btn" id="admHeal">❤️ Curar vida y escudo al máximo</button>
-        <button class="btn" id="admClearWanted">🚔 Quitar la búsqueda de policía</button>
-      </div>
-      <h3>🗺️ Teletransporte</h3>
-      <div class="admGrid">
-        <button class="btn" id="admTpRefugio">🏠 El Refugio (centro)</button>
-        <button class="btn" id="admTpTienda">🛒 Supermercado</button>
-        <button class="btn" id="admTpCasa">🏡 Mi casa (Piso en la plaza)</button>
-        <button class="btn" id="admTpGaraje">🚗 Concesionario / garaje</button>
-      </div>
-      <h3>🔫 Armas y coche</h3>
-      <div class="admGrid">
-        <button class="btn" id="admAllWeapons">🔫 Dar todas las armas</button>
-        <button class="btn" id="admGiveCar">🏎️ Dar el Hyperión Neón X</button>
-      </div>
-      <h3>🎯 Misión y guardado</h3>
-      <div class="admGrid">
-        <button class="btn" id="admCompleteMission">✅ Completar la misión activa</button>
-        <button class="btn" id="admExport">⬇ Exportar progreso (JSON)</button>
-        <button class="btn" id="admImport">⬆ Importar progreso (JSON)</button>
-        <button class="btn danger" id="admReset">🗑️ Reiniciar la partida de cero</button>
-      </div>
-      <h3>⚡ Modo súper usuario (solo en esta copia de pruebas)</h3>
-      <div class="admGrid">
-        <button class="btn" id="admGod">🛡️ Invencible: OFF</button>
-        <button class="btn" id="admInf">◈ Monedas infinitas: OFF</button>
-        <button class="btn" id="admSpd">💨 Velocidad ×2: OFF</button>
-      </div>
-      <p>Cuando un modo está activado se ve en el HUD, en rosa, para que no lo confundas con una partida normal.</p>
-      <h3>🔑 Cambiar PIN</h3>
-      <input type="text" id="admNewPin" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN de 4 cifras" autocomplete="off" />
-      <div style="height:8px"></div>
-      <button class="btn" id="admPinChange">🔑 Guardar nuevo PIN</button>
-      <div style="height:14px"></div>
-      <button class="btn block ghost" id="admClose">✕ Cerrar menú admin</button>
-    </div>
-  </div>
-</div>
 
 <!-- Pantalla inicial -->
 <div id="startScreen" class="overlay">
@@ -738,13 +627,11 @@ html,body{background:#05030f}
     </div>
     <div id="saveWarn" style="display:none;font-size:13px;background:rgba(255,68,102,.15);border:1px solid #ff4466;border-radius:8px;padding:8px;margin:8px 0">⚠️ <b>Este navegador no deja guardar el progreso</b> (p. ej. archivo abierto directamente). Para que se guarde, sube el juego a GitHub Pages y ábrelo por HTTPS. Mientras tanto, exporta tu progreso en ⚙️ &gt; Progreso.</div>
     <label for="playerName">Tu nombre</label>
-    <input type="text" id="playerName" value="Román" maxlength="16" />
-    <div id="romanBanner" style="margin:10px 0;padding:10px 12px;border:1px solid #fcee0a;border-radius:10px;background:rgba(252,238,10,.12);color:#fcee0a;font-weight:800;text-align:center">PARA ROMAN · 12 héroes desbloqueados desde el inicio — elige cualquiera · RECONSTRUIDO</div><h2>Elige tu héroe</h2>
+    <input type="text" id="playerName" value="Jugador" maxlength="16" />
     <div id="heroGrid" class="grid"></div>
     <button class="btn block" id="btnStart">▶ &nbsp;JUGAR</button>
     <button class="btn block ghost" id="btnContinue" style="display:none">💾 &nbsp;CONTINUAR PARTIDA GUARDADA</button>
     <button class="btn block ghost" id="btnImportStart">⬆ &nbsp;Importar progreso (JSON)</button>
-    <div style="text-align:right;margin-top:8px"><span style="font-size:12px;color:rgba(255,255,255,.75)">Admin: toca • y pon el PIN (no hay usuario, solo PIN)</span> <button id="btnAdminDot" title="Admin" aria-label="Admin">•</button></div>
     <h2>Controles</h2>
     <p>⌨️ <b>PC:</b> <span class="kbd">WASD</span> moverse · ratón cámara (clic para capturar) ·
     <span class="kbd">clic izq.</span> disparar · <span class="kbd">clic der. / F</span> apuntar ·
@@ -890,19 +777,19 @@ var HEROES = [
   { id: "tempest", name: "TEMPEST", role: "Control", faction: "Guardianes", rarity: "epica", icon: "\u26a1", color: 0xfcee0a, weapon: "smg-magnetico",
     desc: "Creció en los barrios bajos robando energía de la red. Aprendió a controlar la electricidad antes que a leer bien. Nadie sabe qué hará en la siguiente pelea, ni ella misma.",
     ability: "Manipulación eléctrica", abilityDesc: "Tus disparos encadenan electricidad a un segundo enemigo cercano durante 5 s.",
-    cd: 12, unlock: { type: "start" }, hp: 100, shield: 40, speed: 1.3,
+    cd: 12, unlock: { type: "level", value: 2 }, hp: 100, shield: 40, speed: 1.3,
     passive: "Chispa rebelde", passiveDesc: "Tus disparos tienen un 10% de probabilidad de aturdir 1 s.",
     ultimate: "Tormenta eléctrica", ultDesc: "180 de daño en área (90 instantáneos + ralentización 5 s a los enemigos en 15 m)." },
   { id: "titan", name: "TITAN ZERO", role: "Defensa", faction: "Guardianes", rarity: "legendaria", icon: "\u{1f6e1}", color: 0x00e5ff, weapon: "canon-pesado",
     desc: "Fue guardaespaldas de una familia que ya no existe. Juró no fallar nunca más a nadie. Habla poco, pero su escudo siempre está donde hace falta.",
     ability: "Escudo cinético", abilityDesc: "Escudo extra de +70 y el daño recibido se reduce a la mitad durante 6 s.",
-    cd: 14, unlock: { type: "start" }, hp: 200, shield: 100, speed: 0.8,
+    cd: 14, unlock: { type: "level", value: 3 }, hp: 200, shield: 100, speed: 0.8,
     passive: "Blindaje", passiveDesc: "Recibes un 10% menos de daño.",
     ultimate: "Fortaleza impenetrable", ultDesc: "Invulnerable 4 s y escudo restaurado al completo." },
   { id: "spectra", name: "SPECTRA", role: "Sigilo", faction: "Guardianes", rarity: "mitica", icon: "\u{1f319}", color: 0xff2bd6, weapon: "cuchillas-plasma",
     desc: "Nadie conoce su cara ni su pasado. Aparece, resuelve el problema y desaparece. Sus misiones siempre salen perfectas, aunque nadie sabe cómo.",
     ability: "Camuflaje óptico", abilityDesc: "Invisible 5 s: los enemigos y la policía te pierden de vista y tu próximo disparo es crítico.",
-    cd: 16, unlock: { type: "start" }, hp: 90, shield: 30, speed: 1.4,
+    cd: 16, unlock: { type: "coins", value: 2000 }, hp: 90, shield: 30, speed: 1.4,
     passive: "Paso sigiloso", passiveDesc: "La mitad de las veces, un delito no sube tu búsqueda.",
     ultimate: "Desaparición temporal", ultDesc: "Desapareces 6 s y reapareces detrás del enemigo más cercano: tu próximo disparo hace daño x3." },
   { id: "razor", name: "RAZOR", role: "Asalto", faction: "Mercenarios", rarity: "rara", icon: "\u{1f5e1}", color: 0xff3b30, weapon: "rifle-asalto",
@@ -914,43 +801,43 @@ var HEROES = [
   { id: "medusa", name: "MEDUSA", role: "Médica", faction: "Mercenarios", rarity: "epica", icon: "\u271a", color: 0x37e08b, weapon: "pistola-tactica",
     desc: "Cirujana de guerra que perdió a su hermano por falta de un médico en el campo de batalla. Juró que nadie de su equipo moriría por eso.",
     ability: "Nanocuración", abilityDesc: "Cura 60 de vida a ti y a tu escuadra al instante.",
-    cd: 15, unlock: { type: "start" }, hp: 100, shield: 50, speed: 1.1,
+    cd: 15, unlock: { type: "level", value: 2 }, hp: 100, shield: 50, speed: 1.1,
     passive: "Campo médico", passiveDesc: "Regeneras vida y escudo más rápido.",
     ultimate: "Recuperación del equipo", ultDesc: "Cura completa para ti y tu escuadra; revive compañeros caídos." },
   { id: "phantom", name: "PHANTOM", role: "Francotirador", faction: "Mercenarios", rarity: "legendaria", icon: "\u{1f3af}", color: 0x8a9bb5, weapon: "rifle-precision",
     desc: "El mejor francotirador de la ciudad, y el que menos habla. Espera horas por un solo disparo perfecto. Dicen que nunca ha fallado ni una vez.",
     ability: "Visión térmica", abilityDesc: "Durante 8 s ves los puntos débiles: tus disparos hacen +25% de daño.",
-    cd: 14, unlock: { type: "start" }, hp: 90, shield: 30, speed: 1.0,
+    cd: 14, unlock: { type: "level", value: 4 }, hp: 90, shield: 30, speed: 1.0,
     passive: "Paciencia letal", passiveDesc: "Disparar apuntando hace +10% de daño.",
     ultimate: "Marcado de objetivos", ultDesc: "Marca a todos los enemigos 10 s: reciben +50% de daño." },
   { id: "brutal", name: "BRUTAL", role: "Pesada", faction: "Mercenarios", rarity: "rara", icon: "\u{1f4a5}", color: 0x66aa33, weapon: "ametralladora",
     desc: "Creció peleando en clubes ilegales. Le encanta el ruido, el caos y que le digan que algo no se puede romper, solo para demostrar lo contrario.",
     ability: "Blindaje reforzado", abilityDesc: "Recibes un 30% menos de daño durante 8 s.",
-    cd: 14, unlock: { type: "start" }, hp: 180, shield: 80, speed: 0.9,
+    cd: 14, unlock: { type: "coins", value: 900 }, hp: 180, shield: 80, speed: 0.9,
     passive: "Piel gruesa", passiveDesc: "Recibes un 10% menos de daño.",
     ultimate: "Sobrecarga balística", ultDesc: "Disparos sin gastar munición y +50% de daño durante 6 s." },
   { id: "king", name: "KING", role: "Líder criminal", faction: "Criminales", rarity: "mitica", icon: "\u{1f451}", color: 0xffd54a, weapon: "pistola-king",
     desc: "Empezó vendiendo en una esquina y ahora controla medio distrito. No levanta la voz nunca, porque no le hace falta: todos saben lo que pasa si le fallan.",
     ability: "Influencia callejera", abilityDesc: "La policía te pierde de vista: baja 1 estrella de búsqueda.",
-    cd: 15, unlock: { type: "start" }, hp: 110, shield: 50, speed: 1.1,
+    cd: 15, unlock: { type: "coins", value: 2500 }, hp: 110, shield: 50, speed: 1.1,
     passive: "El jefe paga menos", passiveDesc: "Los comerciantes te venden un 20% más barato.",
     ultimate: "Refuerzos de su banda", ultDesc: "Llama a 3 miembros de su banda que luchan a tu lado." },
   { id: "venom", name: "VENOM", role: "Conductora", faction: "Criminales", rarity: "epica", icon: "\u{1f3ce}", color: 0x7dff2a, weapon: "pistola-auto",
     desc: "La mejor conductora de carreras ilegales de Ciudad Neón. Nunca ha perdido una persecución. Conduce como si no tuviera nada que perder, porque ya lo perdió todo una vez.",
     ability: "Conducción extrema", abilityDesc: "Durante 8 s tu coche es mucho más rápido (velocidad máxima x1,5).",
-    cd: 12, unlock: { type: "start" }, hp: 100, shield: 30, speed: 1.3,
+    cd: 12, unlock: { type: "level", value: 3 }, hp: 100, shield: 30, speed: 1.3,
     passive: "Piloto nata", passiveDesc: "Tus coches van un 40% más rápido y derrapan mejor.",
     ultimate: "Escape imposible", ultDesc: "Invulnerable 5 s y velocidad máxima del coche x2 (aprox.: x1,5 extra sobre la pasiva)." },
   { id: "glitch", name: "GLITCH", role: "Hacker", faction: "Criminales", rarity: "epica", icon: "\u{1f4bb}", color: 0x00f0ff, weapon: "pistola-inteligente",
     desc: "Hackeó el sistema de la ciudad con 14 años. Ahora vende información y apaga sistemas enteros cuando le conviene. Habla con sarcasmo, pero nunca traiciona a los suyos.",
     ability: "Interferencia digital", abilityDesc: "Desactiva los disparos enemigos durante 10 s.",
-    cd: 14, unlock: { type: "start" }, hp: 90, shield: 40, speed: 1.2,
+    cd: 14, unlock: { type: "level", value: 2 }, hp: 90, shield: 40, speed: 1.2,
     passive: "Código fantasma", passiveDesc: "La policía tarda más en encontrarte: la búsqueda baja más rápido.",
     ultimate: "Apagón tecnológico", ultDesc: "Apaga los sistemas enemigos en 15 m durante 8 s: no disparan y te pierden de vista." },
   { id: "reaper", name: "REAPER", role: "Asesino", faction: "Criminales", rarity: "mitica", icon: "\u{1f480}", color: 0x8a1a2a, weapon: "pistolas-reaper",
     desc: "Nadie sabe quién le contrató la primera vez, ni quién es en realidad. Solo se sabe que cuando Reaper acepta un trabajo, el objetivo ya está muerto, aunque aún no lo sepa.",
     ability: "Rastreo silencioso", abilityDesc: "Invisible 4 s y te mueves sin hacer ruido: los enemigos no te persiguen.",
-    cd: 12, unlock: { type: "start" }, hp: 95, shield: 30, speed: 1.4,
+    cd: 12, unlock: { type: "coins", value: 2000 }, hp: 95, shield: 30, speed: 1.4,
     passive: "Sombra", passiveDesc: "Los enemigos tardan más en verte (persiguen solo a menos de 50 m).",
     ultimate: "Ejecución espectral", ultDesc: "Te teletransportas detrás del enemigo con menos salud: si tiene menos del 30% de vida, lo ejecutas al instante." }
 ];
@@ -1110,7 +997,7 @@ var CHAT_LINES = ["¡qué guapo el grafiti de ahí!", "¿quedamos en el centro?"
    vive aquí. El guardado serializa este objeto entero (ver Sección 4). */
 function freshPlayer(){
   return {
-    saveVersion: 1, name: "Román", heroId: "vortex",
+    saveVersion: 1, name: "Jugador", heroId: "vortex",
     emotion: 0, nightMode: false, horrorOn: true, fatigue: 0, echoClues: 0,
     level: 1, xp: 0, fame: 0, coins: 350, bank: 0,
     hp: 100, shield: 50,
@@ -1124,7 +1011,7 @@ function freshPlayer(){
     missionsDone: [], missionChain: 0,
     kills: 0, deaths: 0, playSeconds: 0,
     skills: { driving: 0, shooting: 0 },
-    _boughtHeroes: ["vortex","tempest","titan","spectra","razor","medusa","phantom","brutal","king","venom","glitch","reaper"], /* RECONSTRUIDO: los 12 desbloqueados desde el inicio */
+    _boughtHeroes: ["vortex","razor"], /* PÚBLICO: solo Vortex y Razor al inicio; el resto por nivel o NeoCoins */
     clan: { name: "Neones Libres",
             members: ["tú", "Razor-7", "Medusa-Prime", "Glitch.0", "King.Neón"], rep: 120 }
   };
@@ -1150,9 +1037,8 @@ function weaponDamage(w){
   var up = P.weaponUpgrades[w.id] || 0;
   return Math.round(w.dmg * RARITY[w.rarity].mult * (1 + up * 0.15));
 }
-var ROMAN_EDITION = true; /* Copia solo para Roman: los 12 héroes desbloqueados desde el inicio. */
+/* VERSIÓN PÚBLICA: sin edición Roman. Los héroes se desbloquean por nivel o NeoCoins. */
 function heroUnlocked(h){
-  if (ROMAN_EDITION) return true;
   if (h.unlock.type === "start") return true;
   if (h.unlock.type === "level") return P.level >= h.unlock.value;
   if (h.unlock.type === "coins") return P._boughtHeroes.indexOf(h.id) >= 0;
@@ -3114,7 +3000,6 @@ function applySave(d){
   Object.keys(keep).forEach(function(k){ if (d.P[k] !== undefined) keep[k] = d.P[k]; });
   if (!HEROES.some(function(hh){ return hh.id === keep.heroId; })) keep.heroId = "vortex";  /* partida de la Final: héroe antiguo -> Vortex */
   keep._boughtHeroes = d.P._boughtHeroes || [];
-  ["spectra","brutal","king","reaper"].forEach(function(id){ if (keep._boughtHeroes.indexOf(id) < 0) keep._boughtHeroes.push(id); }); /* ROMAN: 12 desbloqueados, también en partidas importadas */
   keep.bank = d.P.bank || 0;
   keep.mags = d.P.mags || {};
   keep.weaponMods = d.P.weaponMods || {};
@@ -3394,7 +3279,6 @@ function tracer(from, to, color){
   scene.add(l); tracers.push({ line: l, die: performance.now() + 70 });
 }
 function damagePlayer(n){
-  if (window.adminGod) return;   /* ADMIN: modo invencible (solo copia admin) */
   if (performance.now() < invisUntil || performance.now() < invulnUntil) return;
   if (heroDef().id === "titan") n = Math.round(n * 0.9);   /* pasiva Blindaje Titan Zero */
   if (heroDef().id === "brutal") n = Math.round(n * 0.9);  /* pasiva Piel gruesa Brutal */
@@ -4088,7 +3972,6 @@ function updateCar(dt){
     if (Math.abs(carState.speed) < 0.08) carState.speed = 0;
   }
   var topSpeed = def.speed * (P.heroId === "venom" ? 1.4 : 1) * (performance.now() < venomUntil ? 1.5 : 1);  /* pasiva Venom +40%; Ultimate Escape x1,5 extra */
-  topSpeed *= (window.adminSpeedX2 ? 2 : 1);   /* ADMIN: velocidad x2 (solo copia admin) */
   carState.speed = clamp(carState.speed, -topSpeed * 0.4, topSpeed);
   var grip = handbrake ? 0.55 : 1;
   if (Math.abs(carState.speed) > 0.4)
@@ -4206,7 +4089,6 @@ function updatePlayer(dt, now){
     * (now < stimUntil ? 1.25 : 1)
     * (now < landSlowUntil ? 0.6 : 1)
     * h.speed   /* velocidad base del héroe (documento: 4–7 m/s) */
-    * (window.adminSpeedX2 ? 2 : 1)   /* ADMIN: velocidad x2 (solo copia admin) */
     * (now < razorUntil ? 1.3 : 1)   /* adrenalina Razor */
     * (window.emotion && window.emotion.state === "Pánico" ? 0.7 : 1);   /* TERROR: en Pánico reaccionas y corres más lento */
   if (onSkate) speed = 12 * (aiming ? 0.5 : 1);
@@ -5824,22 +5706,21 @@ function renderHeroGrid(){
     h3.style.cssText = "grid-column:1/-1;margin:14px 0 4px;color:var(--cyan)";
     g.appendChild(h3);
     HEROES.filter(function(h){ return h.faction === fac; }).forEach(function(h){
-      var un = true; /* ROMAN: los 12 elegibles desde el inicio, sin nivel ni monedas */
+      var un = heroUnlocked(h); /* PÚBLICO: desbloqueo normal por nivel o NeoCoins */
       var card = document.createElement("div");
       var facCls = h.faction === "Guardianes" ? "guardianes" : h.faction === "Mercenarios" ? "mercenarios" : "criminales";
       var hexCol = "#" + h.color.toString(16).padStart(6, "0");
       card.className = "card fac-" + facCls + (P.heroId === h.id && un ? " sel" : "") + (un ? "" : " locked");
       card.style.setProperty("--fac", hexCol);
       var w = weaponDef(h.weapon);
-      card.innerHTML = "<canvas class='faceCv' width='72' height='72'></canvas><div class='big'>" + h.icon + "</div><span class='heroUnlock'>✓ DESBLOQUEADO</span><h3>" + h.name + " · " + h.role + "</h3><p>" + h.desc + "</p>" +
+      card.innerHTML = "<canvas class='faceCv' width='72' height='72'></canvas><div class='big'>" + h.icon + "</div>" + (un ? "<span class='heroUnlock'>✓ DESBLOQUEADO</span>" : "<span class='heroUnlock locked'>🔒 " + unlockText(h) + "</span>") + "<h3>" + h.name + " · " + h.role + "</h3><p>" + h.desc + "</p>" +
         "<span class='chip'>" + h.faction + "</span><span class='chip rar-" + h.rarity + "'>" + RARITY[h.rarity].label + "</span>" +
         "<span class='chip'>❤ " + h.hp + "</span><span class='chip'>🛡 " + h.shield + "</span>" +
         "<span class='chip'>" + h.ability + " (" + h.cd + " s)</span>" +
         "<span class='chip'>⭐ " + h.ultimate + "</span>" +
         (w ? "<p>🔫 " + w.name + "</p>" : "") +
         "<p>" + h.abilityDesc + "</p>" +
-        "<p><b>Pasiva:</b> " + h.passiveDesc + "</p>" +
-        (un ? "" : "<p>🔒 " + unlockText(h) + "</p>");
+        "<p><b>Pasiva:</b> " + h.passiveDesc + "</p>";
       if (un) card.addEventListener("click", function(){ P.heroId = h.id; renderHeroGrid(); });
       var _cv = card.querySelector(".faceCv"); if (_cv) drawHeroFace(_cv, h); /* DISEÑO: retrato de la cara en la tarjeta */
       g.appendChild(card);
@@ -6121,196 +6002,6 @@ if ("serviceWorker" in navigator){
 }
 
 ;
-
-"use strict";
-/* ================================================================
-   SECCIÓN ADMIN · Menú de súper usuario, SOLO para Roman.
-   COPIA ROMAN: los 12 héroes desbloqueados DESDE EL INICIO.
-   ADMIN: NO hay usuario admin, solo PIN. PIN por defecto: 1234.
-   NO publicar esta copia.
-   - Acceso: punto discreto (•) de la pantalla inicial + PIN.
-     PIN por defecto: 1234, guardado en localStorage 'cn_admin_pin'.
-     CAMBIA EL PIN: esta copia NO debe publicarse con el PIN por
-     defecto, porque cualquiera podría hacer trampas en la partida.
-   - Los modos (invencible / monedas infinitas / velocidad x2) son
-     SOLO para probar en esta copia y se ven en el HUD en rosa.
-   - No toca el menú normal: sin el PIN, el admin no se ve.
-   ================================================================ */
-var ADMIN_PIN_KEY = "cn_admin_pin";
-var ADMIN_FLAGS_KEY = "cn_admin_flags";
-var adminUnlocked = false;
-window.adminGod = false; window.adminInfCoins = false; window.adminSpeedX2 = false;
-function adminGetPin(){ try { return localStorage.getItem(ADMIN_PIN_KEY) || "1234"; } catch (e){ return "1234"; } }
-function adminGetFlags(){ try { return JSON.parse(localStorage.getItem(ADMIN_FLAGS_KEY) || "{}"); } catch (e){ return {}; } }
-function adminSaveFlags(){
-  try { localStorage.setItem(ADMIN_FLAGS_KEY, JSON.stringify({ god: !!window.adminGod, inf: !!window.adminInfCoins, spd: !!window.adminSpeedX2 })); } catch (e){}
-}
-(function(){ var f = adminGetFlags(); window.adminGod = !!f.god; window.adminInfCoins = !!f.inf; window.adminSpeedX2 = !!f.spd; })();
-function adminNeedStarted(){
-  if (!started){ toast("🛡 Entra primero en la ciudad con JUGAR para usar esto", "bad"); return false; }
-  return true;
-}
-function adminRefreshState(){
-  var st = el("adminState"); if (!st) return;
-  var p = (typeof playerGroup !== "undefined" && playerGroup) ? playerGroup.position : { x: 0, z: 0 };
-  var lines = [
-    "Héroe: " + heroDef().name + " · " + heroDef().faction + " · " + heroDef().role,
-    "Nivel de Equipo: " + P.level + " · XP " + P.xp + " / " + xpForLevel(P.level) + " · Fama " + P.fame + " (" + rankName() + ")",
-    "Monedas: ◈ " + P.coins + " · Banco: 🏦 " + P.bank,
-    "Vida: " + Math.round(P.hp) + " / " + maxHp() + " · Escudo: " + Math.round(P.shield) + " / " + maxShield(),
-    "Misión: " + (activeMission ? activeMission.name + " (" + activeMission.id + ")" : "ninguna"),
-    "Búsqueda policial: " + wanted + "★ · Posición: x " + Math.round(p.x) + " · z " + Math.round(p.z) + (inCar ? " · en coche" : "") + (inH >= 0 ? " · interior " + inH : ""),
-    "Héroes desbloqueados: " + HEROES.filter(function(h){ return heroUnlocked(h); }).length + " / 12 · Armas: " + P.weapons.length + " · Coches: " + P.cars.length + " · Casas: " + P.houses.length,
-    "Modos: invencible " + (window.adminGod ? "ON" : "OFF") + " · monedas infinitas " + (window.adminInfCoins ? "ON" : "OFF") + " · velocidad x2 " + (window.adminSpeedX2 ? "ON" : "OFF")
-  ];
-  st.textContent = lines.join("\n");
-}
-function adminUpdateBadge(){
-  var b = el("adminBadge"); if (!b) return;
-  var parts = [];
-  if (window.adminGod) parts.push("INVENCIBLE");
-  if (window.adminInfCoins) parts.push("MONEDAS ∞");
-  if (window.adminSpeedX2) parts.push("VELOCIDAD ×2");
-  b.style.display = (adminUnlocked && parts.length > 0) ? "block" : "none";
-  b.textContent = "🛡 ADMIN · " + parts.join(" · ");
-  var g = el("btnAdminInGame"); if (g) g.style.display = (adminUnlocked && started) ? "block" : "none";
-  var t1 = el("admGod"), t2 = el("admInf"), t3 = el("admSpd");
-  if (t1){ t1.textContent = "🛡️ Invencible: " + (window.adminGod ? "ON" : "OFF"); t1.classList.toggle("togOn", !!window.adminGod); }
-  if (t2){ t2.textContent = "◈ Monedas infinitas: " + (window.adminInfCoins ? "ON" : "OFF"); t2.classList.toggle("togOn", !!window.adminInfCoins); }
-  if (t3){ t3.textContent = "💨 Velocidad ×2: " + (window.adminSpeedX2 ? "ON" : "OFF"); t3.classList.toggle("togOn", !!window.adminSpeedX2); }
-}
-function adminOpen(){
-  var ov = el("adminOverlay"); if (!ov) return;
-  ov.classList.add("on");
-  el("adminPinGate").style.display = adminUnlocked ? "none" : "block";
-  el("adminMenu").style.display = adminUnlocked ? "block" : "none";
-  el("admPinError").style.display = "none";
-  if (adminUnlocked) adminRefreshState();
-  adminUpdateBadge();
-  var inp = el("admPinInput"); if (inp && !adminUnlocked) inp.focus();
-}
-function adminClose(){ el("adminOverlay").classList.remove("on"); }
-function adminAfter(action){ try { adminRefreshState(); } catch (e){} try { saveGame(true); } catch (e){} adminUpdateBadge(); }
-function adminTeleport(x, z){
-  if (!adminNeedStarted()) return;
-  try { if (inCar && typeof toggleCar === "function") toggleCar(); } catch (e){}
-  inH = -1;
-  playerPos().set(x, 0, z); camYaw = 0;
-  toast("🛡 Teletransporte: x " + x + " · z " + z, "loot");
-  adminAfter();
-}
-function adminGoInterior(idx){
-  if (!adminNeedStarted()) return;
-  try { if (inCar && typeof toggleCar === "function") toggleCar(); } catch (e){}
-  enterInterior(idx);
-  adminAfter();
-}
-el("btnAdminDot").addEventListener("click", function(){ adminOpen(); });
-el("btnAdminInGame").addEventListener("click", function(){ adminOpen(); });
-el("admClose").addEventListener("click", function(){ adminClose(); });
-el("admPinGo").addEventListener("click", function(){
-  var v = (el("admPinInput").value || "").trim();
-  if (v === adminGetPin()){
-    adminUnlocked = true;
-    el("admPinInput").value = "";
-    el("adminPinGate").style.display = "none";
-    el("adminMenu").style.display = "block";
-    adminRefreshState(); adminUpdateBadge();
-    toast("🛡 Menú admin desbloqueado. Solo para ti, Roman.", "loot");
-  } else {
-    el("admPinError").style.display = "block";
-    el("admPinInput").value = "";
-  }
-});
-el("admPinInput").addEventListener("keydown", function(e){ if (e.key === "Enter") el("admPinGo").click(); });
-el("admUnlockHeroes").addEventListener("click", function(){
-  HEROES.forEach(function(h){ if (h.unlock.type === "coins" && P._boughtHeroes.indexOf(h.id) < 0) P._boughtHeroes.push(h.id); });
-  P.level = Math.max(P.level, 4);
-  renderHeroGrid(); refreshHeroHud();
-  toast("🛡 Admin: los 12 héroes desbloqueados", "loot");
-  adminAfter();
-});
-el("admCoins1000").addEventListener("click", function(){ addCoins(1000); toast("🛡 +1.000 monedas", "loot"); adminAfter(); });
-el("admCoins10000").addEventListener("click", function(){ addCoins(10000); toast("🛡 +10.000 monedas", "loot"); adminAfter(); });
-el("admXp1000").addEventListener("click", function(){ gainXp(1000); toast("🛡 +1.000 XP", "loot"); adminAfter(); });
-el("admLevelUp").addEventListener("click", function(){ gainXp(xpForLevel(P.level)); toast("🛡 Subiste al nivel " + P.level, "loot"); adminAfter(); });
-el("admHeal").addEventListener("click", function(){
-  P.hp = maxHp(); P.shield = maxShield(); refreshHeroHud();
-  toast("🛡 Vida y escudo al máximo", "loot"); adminAfter();
-});
-el("admClearWanted").addEventListener("click", function(){
-  if (!adminNeedStarted()) return;
-  clearPolice(); wanted = 0;
-  toast("🛡 Búsqueda quitada: la policía ya no te persigue", "loot"); adminAfter();
-});
-el("admTpRefugio").addEventListener("click", function(){ adminTeleport(0, 14); });
-el("admTpTienda").addEventListener("click", function(){ adminGoInterior(4); });
-el("admTpCasa").addEventListener("click", function(){ adminGoInterior(0); });
-el("admTpGaraje").addEventListener("click", function(){ adminGoInterior(5); });
-el("admAllWeapons").addEventListener("click", function(){
-  WEAPONS.forEach(function(w){ if (P.weapons.indexOf(w.id) < 0) P.weapons.push(w.id); });
-  P.equippedWeapon = heroDef().weapon;
-  if (started){ magAmmo = magSize(currentWeapon()); updateWeaponHud(); updateAmmoHud(); }
-  toast("🛡 Admin: tienes todas las armas (" + WEAPONS.length + ")", "loot");
-  adminAfter();
-});
-el("admGiveCar").addEventListener("click", function(){
-  if (P.cars.indexOf("hyper") < 0) P.cars.push("hyper");
-  P.activeCar = "hyper";
-  if (started && typeof spawnOwnCar === "function") spawnOwnCar();
-  toast("🛡 Admin: Hyperión Neón X en tu garaje", "loot");
-  adminAfter();
-});
-el("admCompleteMission").addEventListener("click", function(){
-  if (!adminNeedStarted()) return;
-  if (!activeMission){ toast("🛡 No hay ninguna misión activa", "bad"); return; }
-  completeMission();
-  toast("🛡 Misión completada por admin", "loot");
-  adminAfter();
-});
-el("admExport").addEventListener("click", function(){ exportSave(); adminAfter(); });
-el("admImport").addEventListener("click", function(){ el("fileImport").click(); adminAfter(); });
-el("admReset").addEventListener("click", function(){
-  var b = el("admReset");
-  if (b.dataset.arm){
-    try { localStorage.removeItem(SAVE_KEY); } catch (e){}
-    try { localStorage.removeItem(ADMIN_FLAGS_KEY); } catch (e){}
-    location.reload();
-    return;
-  }
-  b.dataset.arm = "1";
-  b.textContent = "⚠️ ¿Seguro? Toca otra vez para borrar TODO y reiniciar";
-  setTimeout(function(){ b.dataset.arm = ""; b.textContent = "🗑️ Reiniciar la partida de cero"; }, 5000);
-});
-el("admPinChange").addEventListener("click", function(){
-  var v = (el("admNewPin").value || "").trim();
-  if (!/^[0-9]{4}$/.test(v)){ toast("🛡 El PIN tiene que ser de 4 cifras", "bad"); return; }
-  try { localStorage.setItem(ADMIN_PIN_KEY, v); } catch (e){}
-  el("admNewPin").value = "";
-  toast("🛡 PIN cambiado. Guárdalo bien, es solo tuyo.", "loot");
-});
-el("admGod").addEventListener("click", function(){
-  window.adminGod = !window.adminGod; adminSaveFlags(); adminUpdateBadge();
-  toast("🛡 Invencible: " + (window.adminGod ? "ON" : "OFF"), window.adminGod ? "loot" : "");
-});
-el("admInf").addEventListener("click", function(){
-  window.adminInfCoins = !window.adminInfCoins; adminSaveFlags(); adminUpdateBadge();
-  if (window.adminInfCoins) P.coins = Math.max(P.coins, 999999);
-  toast("🛡 Monedas infinitas: " + (window.adminInfCoins ? "ON" : "OFF"), window.adminInfCoins ? "loot" : "");
-});
-el("admSpd").addEventListener("click", function(){
-  window.adminSpeedX2 = !window.adminSpeedX2; adminSaveFlags(); adminUpdateBadge();
-  toast("🛡 Velocidad ×2: " + (window.adminSpeedX2 ? "ON" : "OFF"), window.adminSpeedX2 ? "loot" : "");
-});
-/* Monedas infinitas: repone las monedas cada medio segundo mientras está
-   activado (las tiendas y las multas restan de P.coins directamente). */
-setInterval(function(){
-  try {
-    if (window.adminInfCoins && typeof P !== "undefined" && P.coins < 999999) P.coins = 999999;
-    adminUpdateBadge();
-  } catch (e){}
-}, 500);
-adminUpdateBadge();
 
 </script>
 <script>
